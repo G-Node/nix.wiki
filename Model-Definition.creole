@@ -1,39 +1,39 @@
-=== Data Model ===
+== Data Model ==
 
 The design principle of the data model described in this section, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data like image data or image stacks. All entities of the model are described in detail in the following paragraphs.
 
 
-==== General Entity Description ====
+=== General Entity Description ===
 
 Common to all entities is that they have an id, a name (freely assignable), a definition, and a
 type (except for the Dimension which does not have a type and name field). The type is of
 outstanding importance because it provides the context to understand the stored data. Further it
 assumes a central role in the linking between data and metadata (see below).
 
-===== id (obligatory) =====
+==== id (obligatory) ====
 
 Unique string which is used to identify and to reference data and metadata
 objects. In order to avoid collisions even in large collections of data from different sources,
 the id consists of a domain prefix followed by a random 64 digit hexadecimal number, both separated by an underscore. It is recommended to use a registered DNS domain as a prefix (e.g.
 g-node.org) but this is not a requisite constraint.
 
-===== type (obligatory) =====
+==== type (obligatory) ====
 
 The type of a data object defines the its actual nature. This allows us to
-introduce domain specificity into a general model. We will discuss this below [[#examples|see Examples]].
+introduce domain specificity into a general model. We will discuss this below [[see Examples|#examples]].
 
-===== name (optional) =====
+==== name (optional) ====
 
 A user provided human-readable specifier for the entity. The name, if
 present, is not obliged to be unique. However, in order to avoid confusion it is strongly rec-
 ommended.
 
-===== definition (optional) =====
+==== definition (optional) ====
 
 A freely assignable textual definition of the entity.
 
 
-==== DataArray ====
+=== DataArray ===
 
 The core of the data model is the so called DataArray. Its main purpose is to store arbitrary
 raw data inside an n-dimensional array. Furthermore the DataArray (see Table) provides means
@@ -51,7 +51,7 @@ to describe the physical nature of the stored data.
 |data_type          |String           |
 |sources            |Source[]         |
 
-===== type (obligatory) =====
+==== type (obligatory) ====
 
 The type entry can be a string rep-
 resenting the type of data contained in the DataArray.
@@ -60,11 +60,11 @@ allow for standardization. The type of a DataArray ob-
 ject also can be a mime type. In this case data should be
 a 1-dimensional array containing the raw data of a file.
 
-===== metadata (optional) =====
+==== metadata (optional) ====
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[#metadata_model|see metadata model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|#metadata_model]]
 
-===== data (obligatory) =====
+==== data (obligatory) ====
 
 his field stores the data as an n-
 dimensional array. Thus, it can be a simple vector or
@@ -72,33 +72,33 @@ an image stack represented as a 3-dimensional matrix.
 The type of the array is specified in the data type field
 described below.
 
-===== data_type (obligatory) =====
+==== data_type (obligatory) ====
 
 A String value providing the
 data type of the n-dimensional data array stored in the data field. The following identifiers 
 for data types are specified: byte, uint16, uint32 (uint), int16, int32 (int), int64 (long), float, 
 double and string.
 
-===== unit (obligatory) =====
+==== unit (obligatory) ====
 
 A String providing the unit of the stored data. Only SI units are allowed.
 
-===== label (obligatory) =====
+==== label (obligatory) ====
 
 A String defining the label of the axis that represents the data entries when plotting the data.
 
-===== sources (optional) =====
+==== sources (optional) ====
 
 Array of Source entities (see below). This provides the opportunity to link the data to
 a certain Source (e.g. a recording channel). One DataArray can be assigned to various sources.
 
-===== dimensions (obligatory) ===== 
+==== dimensions (obligatory) ==== 
 
 An array of exact //num_dimensions// entries of the Dimension type. These define
 how the different dimensions of the data are to be understood. Generally, there is always one entry per
 dimension.
 
-==== Dimension ====
+=== Dimension ===
 
 The Dimension entities are used to define what the dimensions of the data represent. There are
 four different Dimension subtypes which will be described in the following paragraphs. All
@@ -106,7 +106,7 @@ realizations of Dimension have a label field providing a textual representation 
 ’time relative to stimulus onset’ for the dimension representing time in the data).
 
 
-==== Set ====
+=== Set ===
 
 A dimension of the type //Set// describes a dimension as a quantity of loose values or datasets, where the index of the values in the array doesn't represent a (real) dimension e.g. a set of signals, histogram or a spike train. A //Set// can have a label for each category it defines. It can be used to categorically group the content of the dataset. Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
 
@@ -114,11 +114,11 @@ A dimension of the type //Set// describes a dimension as a quantity of loose val
 |id                 |String           |
 |labels             |String[]         |
 
-===== labels (optional) =====
+==== labels (optional) ====
 
 An array of Strings that name the category.
 
-==== Range ====
+=== Range ===
 
 Range entity is used to specify an axis that has been sam-
 pled at irregular intervals.
@@ -131,22 +131,22 @@ pled at irregular intervals.
 |tics               |Double[]         |
 
 
-===== label (obligatory) =====
+==== label (obligatory) ====
 
 A String representing the axis label.
 
-===== unit (obligatory) =====
+==== unit (obligatory) ====
 
 A String representing the unit of the data. Only
 SI units should be used.
 
-===== tics (obligatory) =====
+==== tics (obligatory) ====
 
 An array of doubles specifying the sampling
 points.
 
 
-==== Sample ====
+=== Sample ===
 
 The Sample entity is used to define a dimension which
 contains regularly sampled data. For example the time
@@ -161,27 +161,27 @@ with a certain rate.
 |offset             |Double           |
 
 
-===== label (obligatory) =====
+==== label (obligatory) ====
 
 A String representing the axis label.
 
-===== unit (obligatory) =====
+==== unit (obligatory) ====
 
 A String representing the unit of the data. Only
 SI units should be used.
 
-===== sampling_interval (obligatory) =====
+==== sampling_interval (obligatory) ====
 
 A double entry specifying the sampling interval in terms of the associated unit. If omitted
 a sampling interval of 1 is assumed.
 
-===== offset (optional) =====
+==== offset (optional) ====
 
 This entry may be used to define a starting point
 different from 0. The offset is given in terms of the specified unit.
 
 
-==== Tag ====
+=== Tag ===
 
 Tag entities are used to annotate the data. A tag can be
 a variety of things from events one wants to mark or the
@@ -202,11 +202,11 @@ starting positions and extents.
 |representations    |Representation[][]|
 
 
-===== metadata (optional) =====
+==== metadata (optional) ====
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[#metadata_model|see metadata model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|#metadata_model]]
 
-===== positions (obligatory) =====
+==== positions (obligatory) ====
 
 A 2-dimensional array of
 double values pointing to positions in all associated
@@ -216,7 +216,7 @@ DataArray objects the length of the position array in the
 second dimension should correspond to the number of
 dimensions in the referenced DataArrays.
 
-===== extents (optional) =====
+==== extents (optional) ====
 
 If the Tag defines not only a position but an interval, this 2-dimensional array of double
 values defines the length of this interval. The number of
@@ -224,11 +224,11 @@ entries in the first dimension must match the number of
 positions. The number of entries along the second dimension must match the number of dimensions in the
 reference DataArrays.
 
-===== references (obligatory) =====
+==== references (obligatory) ====
 
 Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
 
-===== units (optional) =====
+==== units (optional) ====
 
 Array of SI units that specifies the units in which positions and extents are
 given. In combination with the dimensions definition of each referenced DataArray and the
@@ -238,7 +238,7 @@ the units defined in a Tag can be mapped to the units of the referenced DataArra
 to milliseconds). If a unit for one or more dimensions of the DataArray is unset or has the value
 ’none’ the corresponding entries for position or extent are interpreted directly as array indices.
 
-===== representations (optional) =====
+==== representations (optional) ====
 
 2-dimensional array of Representation entities. Each Tag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
@@ -247,7 +247,7 @@ be defined by another DataArray referenced in the field representations. Each po
 like spike width and height).
 
 
-==== Representation ====
+=== Representation ===
 
 Representation objects are used to attach further data to Tags than just references into the raw data.
 Such representations can be more detailed description of the Tag. The descriptive data is stored
@@ -260,12 +260,12 @@ provided by the linked DataArray.
 |data               |DataArray                       |
 
 
-===== data (obligatory) =====
+==== data (obligatory) ====
 
 This field links to the DataArray which contains
 the representation data.
 
-===== tink_type (obligatory) =====
+==== tink_type (obligatory) ====
 
 The link type assumes one of the following
 values:
@@ -274,7 +274,7 @@ values:
   - indexed indicates that the representation has to be accessed according to the index of the respective position entry.
 
 
-==== Source ====
+=== Source ===
 
 A Source entity describes the provenance of a DataArray or Tag. Although many scientists
 may consider such an information as metadata, we decided to include this into the data model
@@ -290,17 +290,17 @@ people to use odML.
 |metadata           |Section           |
 |parent_source      |Source            |
 
-===== parent_source (optional) =====
+==== parent_source (optional) ====
 
 Each Source object may be
 nested into another Source by referencing it in its parent source field. This provides the possibility to define a hierarchy of sources. If, for example, a source represents an electrode array, its children can define and name individual recording channels.
 
-===== metadata (optional) =====
+==== metadata (optional) ====
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[#metadata_model|see metadata model]]
 
 
-==== Block ====
+=== Block ===
 
 A Block is the top level grouping element for data objects that somehow are related to each
 other. It is a requirement, that every data object has to be associated with one Block object. This
@@ -319,14 +319,14 @@ experiment.
 
 
 
-=== Metadata Model ===
+== Metadata Model ==
 
 Metadata are an important an integral part of the data and, in our opinion, it is essential to
 support linking between data and metadata.
 
-The model for storing metadata is largely equivalent to the [[http://www.frontiersin.org/Neuroinformatics/10.3389/fninf.2011.00016|odML]] (open metadata Markup Laguage) model. In brief: the model consists of so called Properties that contain Values much like a key-value pair (plus some additional fields). These Properties can be grouped into Sections which themselves can be nested to built a tree-structure. Sections are defined by a name and a type (e.g. a stimulus-type section will contain information that is related to a stimulus). The RootSection of the tree contains some document information like author and version but cannot carry own properties. The basic feature of the odML approach is that it defines the model but not the items that are described or the terms that are used in this. On the other hand where standardization is required each Section can be based on an [[http://www.g-node.org/projects/odml/terminologies |odML-terminology]] that standardizes without restricting to the terms defined within the terminology.
+The model for storing metadata is largely equivalent to the [[odML|http://www.frontiersin.org/Neuroinformatics/10.3389/fninf.2011.00016]] (open metadata Markup Laguage) model. In brief: the model consists of so called Properties that contain Values much like a key-value pair (plus some additional fields). These Properties can be grouped into Sections which themselves can be nested to built a tree-structure. Sections are defined by a name and a type (e.g. a stimulus-type section will contain information that is related to a stimulus). The RootSection of the tree contains some document information like author and version but cannot carry own properties. The basic feature of the odML approach is that it defines the model but not the items that are described or the terms that are used in this. On the other hand where standardization is required each Section can be based on an [[odML-terminology|http://www.g-node.org/projects/odml/terminologies]] that standardizes without restricting to the terms defined within the terminology.
 
-==== Integration of data and metadata ====
+=== Integration of data and metadata ===
 
 The major entities of the data model (Block, Tag, DataArray and Source) contain the metadata
 field which is used to link between data and metadata. The link is established by refrencing the
@@ -334,6 +334,6 @@ id of the corresponding metadata section. There can be only one link from a data
 directly exends the information provided in the metadata and vice versa. If they do not match, metadata object and data object are related in a has a kind of connection. They belong to each other but the data object is not a further specification of the metadata object. For example we can relate a section describing a stimulus (type stimulus) to a DataArray of the same type indicating that the contained data is the realization of the stimulus. On the other hand the same section can be linked to a DataTag object of the type “analogSignal” which
 would indicate that the analog signal in the specified range was evoked using that stimulus but is not the stimulus time-course itself.
 
-=== Examples ===
+== Examples ==
 
 
