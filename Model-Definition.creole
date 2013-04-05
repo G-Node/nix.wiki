@@ -20,7 +20,7 @@ g-node.org) but this is not a requisite constraint.
 ==== type (obligatory) ====
 
 The type of a data object defines the its actual nature. This allows us to
-introduce domain specificity into a general model. We will discuss this below [[see Examples|#examples]].
+introduce domain specificity into a general model. We will discuss this below [[see Examples|Model-Definition#examples]].
 
 ==== name (optional) ====
 
@@ -62,7 +62,7 @@ a 1-dimensional array containing the raw data of a file.
 
 ==== metadata (optional) ====
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|#metadata_model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
 ==== data (obligatory) ====
 
@@ -204,7 +204,7 @@ starting positions and extents.
 
 ==== metadata (optional) ====
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|#metadata_model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
 ==== positions (obligatory) ====
 
@@ -297,7 +297,7 @@ nested into another Source by referencing it in its parent source field. This pr
 
 ==== metadata (optional) ====
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[#metadata_model|see metadata model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section [[Model-Definition#metadata_model|see metadata model]]
 
 
 === Block ===
