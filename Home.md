@@ -2,7 +2,7 @@
 
 ### Introduction
 
-[Model][standard_model]
+[Model](standard_model)
 
 ### Standard Definition
 
