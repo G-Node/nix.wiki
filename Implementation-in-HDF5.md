@@ -1,5 +1,3 @@
-## Implementation in HDF5
-
 ### File Structure
 
 ### Data Model
