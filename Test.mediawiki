@@ -1,3 +1,5 @@
+__NOTOC__
+
 == Level 2 ==
 
 === Level 3 ===
