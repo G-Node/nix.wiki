@@ -39,7 +39,7 @@ The core of the data model is the so called DataArray. Its main purpose is to st
 raw data inside an n-dimensional array. Furthermore the DataArray (see Table) provides means
 to describe the physical nature of the stored data.
 
-^Name               ^Type             ^
+|=Name              |=Type            |
 |id                 |String           |
 |type               |String           |
 |name               |String           |
@@ -110,7 +110,7 @@ realizations of Dimension have a label field providing a textual representation 
 
 A dimension of the type //Set// describes a dimension as a quantity of loose values or datasets, where the index of the values in the array doesn't represent a (real) dimension e.g. a set of signals, histogram or a spike train. A //Set// can have a label for each category it defines. It can be used to categorically group the content of the dataset. Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
 
-|=Heading Name      |=Heading Type    |
+|=Name              |=Type            |
 |id                 |String           |
 |labels             |String[]         |
 
@@ -124,7 +124,7 @@ Range entity is used to specify an axis that has been sam-
 pled at irregular intervals.
 
 
-|=Heading Name      |=Heading Type    |
+|=Name              |=Type            |
 |id                 |String           |
 |label              |String           |
 |unit               |String           |
@@ -153,7 +153,7 @@ contains regularly sampled data. For example the time
 axis of membrane potential recording that is sampled
 with a certain rate.
 
-|=Heading Name      |=Heading Type    |
+|=Name              |=Type            |
 |id                 |String           |
 |label              |String           |
 |unit               |String           |
@@ -189,7 +189,7 @@ presentation of a certain stimulus etc. Thus, tags have a
 starting positions and extents.
 
 
-|=Heading Name      |=Heading Type     |
+|=Name              |=Type             |
 |id                 |String            |
 |type               |String            |
 |name               |String            |
@@ -254,7 +254,7 @@ Such representations can be more detailed description of the Tag. The descriptiv
 in DataArray entities. Note: there is no name field in the Representation itself. A name is
 provided by the linked DataArray.
 
-|=Heading Name      |=Heading Type                   |
+|=Name              |=Type                           |
 |id                 |String                          |
 |link_type          |Enum {tagged, untagged, idexed} |
 |data               |DataArray                       |
@@ -282,7 +282,7 @@ in order to provide compatibility with other formats like NEO or Neuroshare with
 people to use odML.
 
 
-|=Heading Name      |=Heading Type     |
+|=Name              |=Type             |
 |id                 |String            |
 |type               |String            |
 |name               |String            |
@@ -307,7 +307,7 @@ other. It is a requirement, that every data object has to be associated with one
 way a block can be seen as something that represents a dataset or the combined results of an
 experiment.
 
-|=Heading Name      |=Heading Type     |
+|=Name              |=Type             |
 |id                 |String            |
 |type               |String            |
 |name               |String            |
