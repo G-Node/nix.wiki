@@ -10,25 +10,25 @@ type (except for the Dimension which does not have a type and name field). The t
 outstanding importance because it provides the context to understand the stored data. Further it
 assumes a central role in the linking between data and metadata (see below).
 
-==== id (obligatory) ====
+===== id (obligatory) =====
 
 Unique string which is used to identify and to reference data and metadata
 objects. In order to avoid collisions even in large collections of data from different sources,
 the id consists of a domain prefix followed by a random 64 digit hexadecimal number, both separated by an underscore. It is recommended to use a registered DNS domain as a prefix (e.g.
 g-node.org) but this is not a requisite constraint.
 
-==== type (obligatory) ====
+===== type (obligatory) =====
 
 The type of a data object defines the its actual nature. This allows us to
 introduce domain specificity into a general model. We will discuss this below [[see Examples|Model-Definition#examples]].
 
-==== name (optional) ====
+===== name (optional) =====
 
 A user provided human-readable specifier for the entity. The name, if
 present, is not obliged to be unique. However, in order to avoid confusion it is strongly rec-
 ommended.
 
-==== definition (optional) ====
+===== definition (optional) =====
 
 A freely assignable textual definition of the entity.
 
@@ -51,7 +51,7 @@ to describe the physical nature of the stored data.
 |data_type          |String           |
 |sources            |Source[]         |
 
-==== type (obligatory) ====
+===== type (obligatory) =====
 
 The type entry can be a string rep-
 resenting the type of data contained in the DataArray.
@@ -60,11 +60,11 @@ allow for standardization. The type of a DataArray ob-
 ject also can be a mime type. In this case data should be
 a 1-dimensional array containing the raw data of a file.
 
-==== metadata (optional) ====
+===== metadata (optional) =====
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
-==== data (obligatory) ====
+===== data (obligatory) =====
 
 his field stores the data as an n-
 dimensional array. Thus, it can be a simple vector or
@@ -72,27 +72,27 @@ an image stack represented as a 3-dimensional matrix.
 The type of the array is specified in the data type field
 described below.
 
-==== data_type (obligatory) ====
+===== data_type (obligatory) =====
 
 A String value providing the
 data type of the n-dimensional data array stored in the data field. The following identifiers 
 for data types are specified: byte, uint16, uint32 (uint), int16, int32 (int), int64 (long), float, 
 double and string.
 
-==== unit (obligatory) ====
+===== unit (obligatory) =====
 
 A String providing the unit of the stored data. Only SI units are allowed.
 
-==== label (obligatory) ====
+===== label (obligatory) =====
 
 A String defining the label of the axis that represents the data entries when plotting the data.
 
-==== sources (optional) ====
+===== sources (optional) =====
 
 Array of Source entities (see below). This provides the opportunity to link the data to
 a certain Source (e.g. a recording channel). One DataArray can be assigned to various sources.
 
-==== dimensions (obligatory) ==== 
+===== dimensions (obligatory) ===== 
 
 An array of exact //num_dimensions// entries of the Dimension type. These define
 how the different dimensions of the data are to be understood. Generally, there is always one entry per
@@ -114,7 +114,7 @@ A dimension of the type //Set// describes a dimension as a quantity of loose val
 |id                 |String           |
 |labels             |String[]         |
 
-==== labels (optional) ====
+===== labels (optional) =====
 
 An array of Strings that name the category.
 
@@ -131,16 +131,16 @@ pled at irregular intervals.
 |tics               |Double[]         |
 
 
-==== label (obligatory) ====
+===== label (obligatory) =====
 
 A String representing the axis label.
 
-==== unit (obligatory) ====
+===== unit (obligatory) =====
 
 A String representing the unit of the data. Only
 SI units should be used.
 
-==== tics (obligatory) ====
+===== tics (obligatory) =====
 
 An array of doubles specifying the sampling
 points.
@@ -161,21 +161,21 @@ with a certain rate.
 |offset             |Double           |
 
 
-==== label (obligatory) ====
+===== label (obligatory) =====
 
 A String representing the axis label.
 
-==== unit (obligatory) ====
+===== unit (obligatory) =====
 
 A String representing the unit of the data. Only
 SI units should be used.
 
-==== sampling_interval (obligatory) ====
+===== sampling_interval (obligatory) =====
 
 A double entry specifying the sampling interval in terms of the associated unit. If omitted
 a sampling interval of 1 is assumed.
 
-==== offset (optional) ====
+===== offset (optional) =====
 
 This entry may be used to define a starting point
 different from 0. The offset is given in terms of the specified unit.
@@ -202,11 +202,11 @@ starting positions and extents.
 |representations    |Representation[][]|
 
 
-==== metadata (optional) ====
+===== metadata (optional) =====
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
-==== positions (obligatory) ====
+===== positions (obligatory) =====
 
 A 2-dimensional array of
 double values pointing to positions in all associated
@@ -216,7 +216,7 @@ DataArray objects the length of the position array in the
 second dimension should correspond to the number of
 dimensions in the referenced DataArrays.
 
-==== extents (optional) ====
+===== extents (optional) =====
 
 If the Tag defines not only a position but an interval, this 2-dimensional array of double
 values defines the length of this interval. The number of
@@ -224,11 +224,11 @@ entries in the first dimension must match the number of
 positions. The number of entries along the second dimension must match the number of dimensions in the
 reference DataArrays.
 
-==== references (obligatory) ====
+===== references (obligatory) =====
 
 Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
 
-==== units (optional) ====
+===== units (optional) =====
 
 Array of SI units that specifies the units in which positions and extents are
 given. In combination with the dimensions definition of each referenced DataArray and the
@@ -238,7 +238,7 @@ the units defined in a Tag can be mapped to the units of the referenced DataArra
 to milliseconds). If a unit for one or more dimensions of the DataArray is unset or has the value
 ’none’ the corresponding entries for position or extent are interpreted directly as array indices.
 
-==== representations (optional) ====
+===== representations (optional) =====
 
 2-dimensional array of Representation entities. Each Tag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
@@ -260,12 +260,12 @@ provided by the linked DataArray.
 |data               |DataArray                       |
 
 
-==== data (obligatory) ====
+===== data (obligatory) =====
 
 This field links to the DataArray which contains
 the representation data.
 
-==== tink_type (obligatory) ====
+===== tink_type (obligatory) =====
 
 The link type assumes one of the following
 values:
@@ -290,12 +290,12 @@ people to use odML.
 |metadata           |Section           |
 |parent_source      |Source            |
 
-==== parent_source (optional) ====
+===== parent_source (optional) =====
 
 Each Source object may be
 nested into another Source by referencing it in its parent source field. This provides the possibility to define a hierarchy of sources. If, for example, a source represents an electrode array, its children can define and name individual recording channels.
 
-==== metadata (optional) ====
+===== metadata (optional) =====
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[Model-Definition#metadata_model|see metadata model]]
 
