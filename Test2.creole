@@ -14,4 +14,4 @@
 ===== Level 5 =====
 ====== Level 6 ======
 
-[[Home|Go Home]]
+[[Go Home|Home]]
