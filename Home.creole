@@ -22,7 +22,7 @@ Since Pandora was also designed to annotate data with metadata the model also in
 
 Based on the Pandora data model we develop a schema for HDF5 files.
 
-[[Read more about the HDF5 schema|Implementaion in HDF5]]
+[[Read more about the HDF5 schema|Implementation in HDF5]]
 
 === How to Store Electrophysiology Data
 
