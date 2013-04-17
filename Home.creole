@@ -1,14 +1,14 @@
-=== About Pandora
-
-The Pandora project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
-
-[[more about Pandora|About]]
-
 === Development Status
 
 So far the Pandora project is under development.
 
 [[See the current development status|Development Status]] 
+
+=== About Pandora
+
+The Pandora project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
+
+[[more about Pandora|About]]
 
 === The Data Model
 
@@ -16,11 +16,13 @@ The design principle of the [[data model|The Model]] used by Pandora, was to cre
 
 Since Pandora was also designed to annotate data with metadata the model also includes the [[odML model for metadata|http://www.g-node.org/projects/odml]] which was published by [[Jan Grewe et al. (2011)|http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3171061/]].
 
-[[read more about the data model|The Model]]
+[[Read more about the data model|The Model]]
 
 === The Implementation in HDF5
 
-Based on the Pandora data model we develop a schema for HDF5 files, that enables scientists to store their data 
+Based on the Pandora data model we develop a schema for HDF5 files.
+
+[[Read more about the HDF5 schema|Implementaion in HDF5]]
 
 === How to Store Electrophysiology Data
 
