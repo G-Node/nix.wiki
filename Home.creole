@@ -8,7 +8,7 @@ The Pandora project aims to develop standardized methods and models for storing 
 
 === The Data Model
 
-[[more about the data model|]]
+[[more about the data model|model/The-Model]]
 
 === The Implementation in HDF5
 
