@@ -10,22 +10,19 @@ In order to achieve this, //Pandora// uses highly generic models for data as wel
 
 === The Data Model
 
-The design principle of the [[data model|The Model]] used by Pandora, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data used in the fieldlike image data or image stacks.
+The design principle of the [[data model|The Model]] used by //Pandora//, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data used in the field e.g. image data or image stacks.
 
-Since Pandora was also designed to annotate data with metadata the model also includes the [[odML model for metadata|http://www.g-node.org/projects/odml]] which was published by [[Jan Grewe et al. (2011)|http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3171061/]].
+Since //Pandora// was also designed to annotate data with metadata the model includes the [[odML model for metadata|http://www.g-node.org/projects/odml]] for thid purpose. odML was published by [[Jan Grewe et al. (2011)|http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3171061/]].
 
-Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain specific, semantic context. ([[more|The Model#bla]])
+Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain specific, semantic context. ([[more|The Model]])
 
 === The Implementation in HDF5
 
-Based on the Pandora data model we develop a schema for HDF5 files.
-
-[[Read more about the HDF5 schema|Implementation in HDF5]]
+As mentioned, the overall goal of this project is to define a standard file format based on the [[Hierarchical Data Format (HDF5)|http://www.hdfgroup.org/HDF5/]]. Based on the concepts of the data models used by //Pandora// we defined a schema for HDF5 files. ([[more|Implementation in HDF5]])
 
 === How to Store Electrophysiology Data
 
-Due to its generic character of the Pandora data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to [[represent electrophysiological data using the Pandora model|Represent Ephys Data]].
-
+Due to its generic character of the Pandora data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the Pandora model. ([[more|Represent Ephys Data]])
 
 === The Pandora C++ Library
 
