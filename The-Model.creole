@@ -12,7 +12,7 @@ The //Pandora// model for data consists of four main elements: //Block//, //Data
 
 Depicted in the following image is a simplified version of the data model, that demonstrates how those basic entity types can describe a dataset containing an annotated analogsignal.
 
-{{pandora_example_signal.png}}
+{{media/pandora_example_signal.png}}
 
 == Model for Metadata
 
