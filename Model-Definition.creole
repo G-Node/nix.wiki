@@ -317,21 +317,5 @@ experiment.
 
 
 
-== Metadata Model
-
-Metadata are an important an integral part of the data and, in our opinion, it is essential to
-support linking between data and metadata.
-
-The model for storing metadata is largely equivalent to the [[odML|http://www.frontiersin.org/Neuroinformatics/10.3389/fninf.2011.00016]] (open metadata Markup Laguage) model. In brief: the model consists of so called Properties that contain Values much like a key-value pair (plus some additional fields). These Properties can be grouped into Sections which themselves can be nested to built a tree-structure. Sections are defined by a name and a type (e.g. a stimulus-type section will contain information that is related to a stimulus). The RootSection of the tree contains some document information like author and version but cannot carry own properties. The basic feature of the odML approach is that it defines the model but not the items that are described or the terms that are used in this. On the other hand where standardization is required each Section can be based on an [[odML-terminology|http://www.g-node.org/projects/odml/terminologies]] that standardizes without restricting to the terms defined within the terminology.
-
-== Integration of data and metadata
-
-The major entities of the data model (Block, Tag, DataArray and Source) contain the metadata
-field which is used to link between data and metadata. The link is established by refrencing the
-id of the corresponding metadata section. There can be only one link from a data model entity to a section in the metadata. A Information that can be found in the linked section and all its children is assumed to related to the linking data entity. There is one specificity: if the type of the section and data object match, the connection between them are considered to be of the extends type that is, the information of the data object
-directly exends the information provided in the metadata and vice versa. If they do not match, metadata object and data object are related in a has a kind of connection. They belong to each other but the data object is not a further specification of the metadata object. For example we can relate a section describing a stimulus (type stimulus) to a DataArray of the same type indicating that the contained data is the realization of the stimulus. On the other hand the same section can be linked to a DataTag object of the type “analogSignal” which
-would indicate that the analog signal in the specified range was evoked using that stimulus but is not the stimulus time-course itself.
-
-== Examples
 
 
