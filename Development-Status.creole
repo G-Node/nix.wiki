@@ -4,7 +4,7 @@ The current development state of the data model can be considered relatively sta
 
 === Status of the HDF5 schema
 
-The over all file structure of the HDF5 schema can also be considered to be in a stable state. However, some parts of it will change as we encounter issues while implementing the C++ lib (actually happens allot at the moment).
+The over all file structure of the HDF5 schema can also be considered to be in a stable state. However, some parts of it will change as we encounter issues while implementing the C++ lib (happens frequently at the moment).
 
 === Status of the C++ library
 
