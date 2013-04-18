@@ -1,24 +1,24 @@
 == Development Status
 
-So far the //Pandora// project is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
+So far, the //Pandora// project is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
 
 == About Pandora
 
-The //Pandora// project started as an initiative of the Electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such the project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
+The //Pandora// project started in the context of the Electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such, the Task Force aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
 
-In order to achieve this, //Pandora// uses highly generic models for data as well as for metadata and defines standard schamata for HDF5 files which can represent those models. Last but not least //Pandora// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
+//Pandora// is one approach t this problem: it uses highly generic models for data as well as for metadata and defines standard schemata for HDF5 files representing these models. Last but not least //Pandora// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
 
 == The Data Model
 
-The design principle of the [[data model|The Model]] used by //Pandora//, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data used in the field e.g. image data or image stacks.
+The design principle of the [[data model|The Model]] used by //Pandora//, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is also able to represent other kinds of data used in the field e.g. image data or image stacks.
 
-Since //Pandora// was also designed to annotate data with metadata the model includes the [[odML model for metadata|http://www.g-node.org/projects/odml]] for this purpose. odML was published by [[Jan Grewe et al. (2011)|http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3171061/]].
+Since //Pandora// was also designed to annotate data with metadata the model includes the [[odML model for metadata|http://www.g-node.org/projects/odml]] ([[Grewe et al. (2011)|http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3171061/]]).
 
-Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain specific, semantic context. ([[more|The Model]])
+Neither the data model nor the model for metadata are domain-specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain-specific, semantic context. ([[more|The Model]])
 
 == The Implementation in HDF5
 
-As mentioned, the overall goal of this project is to define a standard file format based on the [[Hierarchical Data Format (HDF5)|http://www.hdfgroup.org/HDF5/]]. Based on the concepts of the data models used by //Pandora// we defined a schema for HDF5 files. ([[more|Implementation in HDF5]])
+As mentioned above, the overall goal of this project is to define a standard file format based on the [[Hierarchical Data Format (HDF5)|http://www.hdfgroup.org/HDF5/]]. Based on the concepts of the data models used by //Pandora// we defined a schema for HDF5 files. ([[more|Implementation in HDF5]])
 
 An example file, that shows the basic file stricture can be downloaded [[here|media/example.h5]].
 
