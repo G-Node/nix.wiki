@@ -26,10 +26,15 @@ Due to its generic character of the Pandora data model, there is not one single 
 
 === The Pandora C++ Library
 
-
-
+As a reference implementation for the file format we develop a C++ library. ([[more|C++ Library]])
 
 === Contribute to the Project
 
+The //Pandora// project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. Therefore we encourage everyone to join the project, share ideas or to pass criticism on the project.
 
-{{media/pandora_example_image.png|Simple Pandora model example with image}}
+Contact information:
+* [[A. Stoewer|http://neuro.bio.lmu.de/members/comp_neuro_wachtler/stoewer_a/index.html]]
+* [[J. Grewe|http://www.neuro.bio.lmu.de/members/comp_neuro_benda/grewe_j/index.html]]
+* [[C. Kellner|http://www.neuro.bio.lmu.de/members/comp_neuro_wachtler/kellner_c/index.html]]
+
+
