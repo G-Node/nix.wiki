@@ -2,6 +2,6 @@
 
 === Data Model
 
-=== Metadat Model
+=== Metadata Model
 
 === Examples
