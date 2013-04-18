@@ -295,7 +295,7 @@ nested into another Source by referencing it in its parent source field. This pr
 
 === metadata (optional)
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[Model-Definition#metadata_model|see metadata model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]].
 
 
 == Block
