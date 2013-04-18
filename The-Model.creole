@@ -14,7 +14,7 @@ Depicted in the following image is a simplified version of the data model, that 
 
 {{media/pandora_example_signal.png}}
 
-* [[Detailed Model Description|]]
+* [[Detailed Model Description|Model Definition]]
 **
 
 
