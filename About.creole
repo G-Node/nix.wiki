@@ -24,4 +24,5 @@ Currently there are numerous models and ﬁle format available that aim at descr
 
 ==== Which data formats are on the market?
 
-===== [[NEO|http://packages.python.org/neo/]]
+====== [[NEO|http://packages.python.org/neo/]]
+
