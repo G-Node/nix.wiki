@@ -1,9 +1,12 @@
-== General Entity Description
+== General Description
 
 Common to all entities is that they have an id, a name (freely assignable), a definition, and a
 type (except for the Dimension which does not have a type and name field). The type is of
 outstanding importance because it provides the context to understand the stored data. Further it
 assumes a central role in the linking between data and metadata (see below).
+
+
+{{media/pandora_schema.png}}
 
 === id (obligatory)
 
