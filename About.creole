@@ -11,15 +11,10 @@ Currently there are numerous models and ﬁle format available that aim at descr
 ==== But what are the requirements for such a standard?
 
 * Such a standard should deﬁne a clear data model, that exists outside the concrete implementation of a ﬁle format. Because other tools like web-services or databases may have the same requirements to the underlying model. Ideally a consolidation beyond the usage of a common ﬁle format could be achieved.
-
 * It should be able to represent any data and metadata that are used by now or will be used in the near future. Thus, it should allow to work with more than analog signals, but also other derived or related data like histograms and ﬁgures etc.
-
 * Should not exclude any feature that is already available in existing models or formats.
-
 * Should be easily convertible and compatible to other formats.
-
 * All available formats have no or only limited support for metadata, therefore a new standard should allow the integration of arbitrary metadata and should provide means to annotate data with them.
-
 * As ﬂexible as possible but still suited for automated processing and evaluation.
 
 ==== Which data formats are on the market?
@@ -29,35 +24,26 @@ In this section we want to provide a short overview over a few existing ﬁle fo
 [[NEO|http://packages.python.org/neo/]]
 
 * Well established standard for neurophysiological data used by several project like Open Electrophy, G-Node, PyNN, NeuroTools.
-
 * Very limited support for data annotation or metadata.
-
 * Native support for multielectrode recordings and spike sorting issues but no support for other kinds of data.
-
 * Not fully compatible with Neuroshare.
 
 [[Neuroshare|http://neuroshare.sourceforge.net/index.shtml]]
 
 * Vendor supported library limited to electrophysiological data.
-
 * No speciﬁed data format. Only interfaces to proprietary formats.
 
 [[CARMEN NDF|http://www.carmen.org.uk/standards/CarmenDataSpecs.pdf]]
 
 * Matlab based format which requires knowledge about Matlab internal representations of e.g. cell arrays.
-
 * Basic support for certain kinds of metadata.
-
 * Matlab is widespread which may increase the acceptability.
 
 [[MTSF|http://www.bausch-gall.de/ecp12076495_PfeifferBausch-GallOtter.pdf]]
 
 * Limited to time-series data.
-
 * Proven ability to handle very large ﬁles.
-
 * Designed for simulation data.
-
 * Limited annotation capabilities.
 
 From this short comparison of available formats and models we conclude that none of them fulﬁlls all the demands of a prospective standard for a ﬁle format for electrophysiology related data and metadata.
