@@ -8,4 +8,6 @@ The overall goal of this project is to define a standard file format based on th
 
 === Metadata Model
 
-=== Examples
+=== Example
+
+{{media/pandora_h5view.png}}
