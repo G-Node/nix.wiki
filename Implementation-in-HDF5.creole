@@ -1,3 +1,7 @@
+=== Overview
+
+The overall goal of this project is to define a standard file format based on the Hierarchical Data Format (HDF5). Based on the concepts of the data models used by Pandora we defined a schema for HDF5 files.
+
 === File Structure
 
 === Data Model
