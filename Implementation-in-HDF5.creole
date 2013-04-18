@@ -1,9 +1,9 @@
-In this section we want to describe how the previously described model for data and metadata can be stored in a [[HDF5|http://www.hdfgroup.org/HDF5/]] file. HDF5 provides three elements that define the structure of the format. A //group// can contain zero or more //group//, //dataset// or //attribute// objects. An //attribute// in HDF5 is represented by a name and one ore more values of the same datatype. The probably most important structuring element in HDF5 is the //dataset//: it can contain arbitrary data in a multidimensional array and stores information about its dimensionality, data type and a name. Like a //group// a //dataset// may also contain zero or more //group//, //dataset// or //attribute// objects.
+In this section we want to describe how the previously described model for data and metadata can be stored in a [[HDF5|http://www.hdfgroup.org/HDF5/]] file. HDF5 provides three elements that define the structure of the format. A //group// can contain zero or more //group//, //dataset// or //attribute// objects. An //attribute// in HDF5 is represented by a name and one ore more values of the same datatype. The probably most important structuring element in HDF5 is the //dataset//: it can contain arbitrary data in a multidimensional array and stores information about its dimensionality, data type and a name. A //dataset// may further contain zero or more //attributes//.
 Since all elements defined in HDF5 have a name, they can be references by a [[path|http://www.hdfgroup.org/HDF5/Tutor/fileorg.html]].
 
-== Annotation
+== Notation
 
-To visualize the hierarchical structure of HDF5 elements are annotated as nested list with multiple indention levels. Each element is represented with its element type followed by ':' and the element name. Attributes can have a value assigned. Literals with enclosed by '<>' are placeholders for the actual values:
+To visualize the hierarchical structure of the HDF5 tree, the HDF elements are shown as a nested list with multiple indention levels. Each element is represented with its element type followed by ':' and the element name. Attributes can have a value assigned. Literals with enclosed by '<>' are place holders for the actual values:
 
 {{{
   <type>:<name> = [<type>|<value>]
