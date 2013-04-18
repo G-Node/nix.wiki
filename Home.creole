@@ -1,12 +1,10 @@
 === Development Status
 
-So far the Pandora project is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
+So far the //Pandora// project is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
 
 === About Pandora
 
-The Pandora project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
-
-[[more about Pandora|About]]
+The //Pandora// project started as an initiative of the electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such the project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. ([[more|About]])
 
 === The Data Model
 
