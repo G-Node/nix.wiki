@@ -3,3 +3,25 @@
 The Pandora project started as an initiative of the electrophysiology Task Force which is part of the INCF Datasharing Program. As such the project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5.
 
 In order to achieve this, Pandora uses highly generic models for data as well as for metadata and defines standard schamata for HDF5 files which can represent those models. Last but not least Pandora aims to provide a convenient C++ library to simplify the access to the defined format.
+
+=== Basic considerations
+
+Currently there are numerous models and ﬁle format available that aim at describing electrophysiological data. Some of them are well established and widely used among scientists or vendors of recording equipment. Therefore we should ensure that there is no ﬁle format or data model available that already meets our demands. 
+
+==== But what are the requirements for such a standard?
+
+* Such a standard should deﬁne a clear data model, that exists outside the concrete implementation of a ﬁle format. Because other tools like web-services or databases may have the same requirements to the underlying model. Ideally a consolidation beyond the usage of a common ﬁle format could be achieved.
+
+* It should be able to represent any data and metadata that are used by now or will be used in the near future. Thus, it should allow to work with more than analog signals, but also other derived or related data like histograms and ﬁgures etc.
+
+* Should not exclude any feature that is already available in existing models or formats.
+
+* Should be easily convertible and compatible to other formats.
+
+* All available formats have no or only limited support for metadata, therefore a new standard should allow the integration of arbitrary metadata and should provide means to annotate data with them.
+
+* As ﬂexible as possible but still suited for automated processing and evaluation.
+
+==== Which data formats are on the market?
+
+===== [[NEO|http://packages.python.org/neo/]]
