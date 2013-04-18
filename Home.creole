@@ -14,7 +14,7 @@ The design principle of the [[data model|The Model]] used by Pandora, was to cre
 
 Since Pandora was also designed to annotate data with metadata the model also includes the [[odML model for metadata|http://www.g-node.org/projects/odml]] which was published by [[Jan Grewe et al. (2011)|http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3171061/]].
 
-Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain specific, semantic context. ([[more|The Model]])
+Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain specific, semantic context. ([[more|The Model#bla]])
 
 === The Implementation in HDF5
 
