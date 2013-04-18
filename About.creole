@@ -33,7 +33,7 @@ In this section we want to provide a short overview over a few existing ﬁle fo
 * Vendor supported library limited to electrophysiological data.
 * No speciﬁed data format. Only interfaces to proprietary formats.
 
-[[CARMEN NDF|http://www.carmen.org.uk/standards/CarmenDataSpecs.pdf]]
+==== [[CARMEN NDF|http://www.carmen.org.uk/standards/CarmenDataSpecs.pdf]]
 
 * Matlab based format which requires knowledge about Matlab internal representations of e.g. cell arrays.
 * Basic support for certain kinds of metadata.
@@ -60,6 +60,6 @@ From this short comparison of available formats and models we conclude that none
 
 Linking data and metadata, in our view, is essential for an INCF recommendation. Neurophysiological data only lives in the context of its metadata. These descriptions range from settings and properties of applied hardware and environmental conditions to the rather complex descriptions of the applied (multimodal) stimuli. It must be possible to annotate the data with sufﬁcient metadata. On the other hand providing the metadata should not be obligatory. In other words, the data model on its own must provide enough information to make some sense out of the stored data. Thus, the approach presented here allows extended annotation with arbitrary metadata and linking it to the data but does neither depends on it nor forces the use of it.
 
-[[Up: Home|Home]] | [[**Next: The data model**|The Model]]
+[[Up: Home|Home]] | [[Next: The data model|The Model]]
 
 
