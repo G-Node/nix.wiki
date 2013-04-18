@@ -20,6 +20,8 @@ Neither the model for data nor the model for metadata (odML) are domain specific
 
 As mentioned, the overall goal of this project is to define a standard file format based on the [[Hierarchical Data Format (HDF5)|http://www.hdfgroup.org/HDF5/]]. Based on the concepts of the data models used by //Pandora// we defined a schema for HDF5 files. ([[more|Implementation in HDF5]])
 
+An example file, that shows the basic file stricture can be downloaded [[here|media/example.h5]].
+
 == How to Store Electrophysiology Data
 
 Due to its generic character of the //Pandora// data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model. ([[more|Represent Ephys Data]])
