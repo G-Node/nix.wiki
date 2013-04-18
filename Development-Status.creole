@@ -1,5 +1,11 @@
 === Status of the data model
 
+The current development state of the data model can be considered relatively stable. There are minor changes like addition or removal of attributes of some enities to be expected. But we don't expect any major changes (e.g. new entities or relations) to be neccessary at the moment.
+
 === Status of the HDF5 schema
 
+The over all file structure of the HDF5 schema can also be considered to be in a stable state. However, some parts of it will change as we encounter issues while implementing the C++ lib (actually happens allot at the moment).
+
 === Status of the C++ library
+
+The library is in a very early stage of development and its API and structure undergoes frequent changes.
