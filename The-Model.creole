@@ -1,7 +1,9 @@
-=== Overview
+== Overview
 
 The design principle of the data model used by Pandora, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data used in the field e.g. image data or image stacks.
 
 Since Pandora was also designed to annotate data with metadata the model includes the odML model for metadata for thid purpose. odML was published by Jan Grewe et al. (2011).
 
 Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom terminologies which enables the user to give elements of the models a domain specific, semantic context.
+
+

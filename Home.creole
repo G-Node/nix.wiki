@@ -1,14 +1,14 @@
-=== Development Status
+== Development Status
 
 So far the //Pandora// project is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
 
-=== About Pandora
+== About Pandora
 
 The //Pandora// project started as an initiative of the electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such the project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
 
 In order to achieve this, //Pandora// uses highly generic models for data as well as for metadata and defines standard schamata for HDF5 files which can represent those models. Last but not least //Pandora// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
 
-=== The Data Model
+== The Data Model
 
 The design principle of the [[data model|The Model]] used by //Pandora//, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data used in the field e.g. image data or image stacks.
 
@@ -16,19 +16,19 @@ Since //Pandora// was also designed to annotate data with metadata the model inc
 
 Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom [[terminologies|http://portal.g-node.org/odml/terminologies/v1.0/terminologies.xml]] which enables the user to give elements of the models a domain specific, semantic context. ([[more|The Model]])
 
-=== The Implementation in HDF5
+== The Implementation in HDF5
 
 As mentioned, the overall goal of this project is to define a standard file format based on the [[Hierarchical Data Format (HDF5)|http://www.hdfgroup.org/HDF5/]]. Based on the concepts of the data models used by //Pandora// we defined a schema for HDF5 files. ([[more|Implementation in HDF5]])
 
-=== How to Store Electrophysiology Data
+== How to Store Electrophysiology Data
 
 Due to its generic character of the //Pandora// data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model. ([[more|Represent Ephys Data]])
 
-=== The Pandora C++ Library
+== The Pandora C++ Library
 
 As a reference implementation for the file format we develop a C++ library. ([[more|C++ Library]])
 
-=== Contribute to the Project
+== Contribute to the Project
 
 The //Pandora// project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. Therefore we encourage everyone to join the project, share ideas or to pass criticism on the project.
 

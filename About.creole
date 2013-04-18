@@ -1,14 +1,14 @@
-=== Overview
+== Overview
 
 The //Pandora// project started as an initiative of the electrophysiology Task Force which is part of the INCF Datasharing Program. As such the project aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5.
 
 In order to achieve this, //Pandora// uses highly generic models for data as well as for metadata and defines standard schamata for HDF5 files which can represent those models. Last but not least Pandora aims to provide a convenient C++ library to simplify the access to the defined format.
 
-=== Basic considerations
+== Basic considerations
 
 Currently there are numerous models and ﬁle format available that aim at describing electrophysiological data. Some of them are well established and widely used among scientists or vendors of recording equipment. Therefore we should ensure that there is no ﬁle format or data model available that already meets our demands. 
 
-==== But what are the requirements for such a standard?
+=== But what are the requirements for such a standard?
 
 * Such a standard should deﬁne a clear data model, that exists outside the concrete implementation of a ﬁle format. Because other tools like web-services or databases may have the same requirements to the underlying model. Ideally a consolidation beyond the usage of a common ﬁle format could be achieved.
 * It should be able to represent any data and metadata that are used by now or will be used in the near future. Thus, it should allow to work with more than analog signals, but also other derived or related data like histograms and ﬁgures etc.
@@ -17,7 +17,7 @@ Currently there are numerous models and ﬁle format available that aim at descr
 * All available formats have no or only limited support for metadata, therefore a new standard should allow the integration of arbitrary metadata and should provide means to annotate data with them.
 * As ﬂexible as possible but still suited for automated processing and evaluation.
 
-==== Which data formats are on the market?
+=== Which data formats are on the market?
 
 In this section we want to provide a short overview over a few existing ﬁle formats or data models. This overview is not meant to be a comprehensive evaluation, but merely an aggregation of the capacities of existing solutions.
 
@@ -48,7 +48,7 @@ In this section we want to provide a short overview over a few existing ﬁle fo
 
 From this short comparison of available formats and models we conclude that none of them fulﬁlls all the demands of a prospective standard for a ﬁle format for electrophysiology related data and metadata.
 
-==== What should be deﬁned by the standard?
+=== What should be deﬁned by the standard?
 
 **Data model:** In order to get an idea about all kinds of entities, that can be stored in a ﬁle and to understand their relations, a well deﬁned data model is needed. From our point of view it is beneﬁcial if this model can not only be applied to the implementation of a ﬁle format but can also be used in situations where the same kind of data is stored using non ﬁle-based storage e.g. a database.
 
@@ -56,10 +56,8 @@ From this short comparison of available formats and models we conclude that none
 
 **API speciﬁcation:** Since there probably will be more than one implementation of library accessing this ﬁle format it might be beneﬁcial to provide also a recommendation for an API speciﬁcation.
 
-==== Linking data and metadata
+=== Linking data and metadata
 
 Linking data and metadata, in our view, is essential for an INCF recommendation. Neurophysiological data only lives in the context of its metadata. These descriptions range from settings and properties of applied hardware and environmental conditions to the rather complex descriptions of the applied (multimodal) stimuli. It must be possible to annotate the data with sufﬁcient metadata. On the other hand providing the metadata should not be obligatory. In other words, the data model on its own must provide enough information to make some sense out of the stored data. Thus, the approach presented here allows extended annotation with arbitrary metadata and linking it to the data but does neither depends on it nor forces the use of it.
-
-[[^|Home]] | [[>>|The Model]]
 
 
