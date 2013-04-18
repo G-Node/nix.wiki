@@ -6,4 +6,14 @@ Since Pandora was also designed to annotate data with metadata the model include
 
 Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom terminologies which enables the user to give elements of the models a domain specific, semantic context.
 
+== Model for Data
+
+The //Pandora// model for data consists of four main elements: //Block//, //DataArray//, //Tag// and //Source//. A //Block// entity acts as a node that contains all other entities of the model, it can be considered as something like a collection of data or a dataset. A //DataArray// is a multidimensional array of data that provides some additional information about the data it contains, such as data type number of dimensions unit etc. Further more a //DataArray// entity has a of dimension descriptor for each dimension, that provides information like sampling interval, unit or label. In brief: the //DataArray// already provides enough information to interpret its content and e.g. generate a plot. The //Tag// entity is mainly used to define regions of interests or certain points inside one or many //DataArray// entities. Therefore a //Tag// can be represent all kinds of different elements, for example an event, a spike train, an epoch or a segment. //Source// entities can define the provenance of a //Tag// or //DataArray//.
+
+Depicted in the following image is a simplified version of the data model, that demonstrates how those basic entity types can describe a dataset containing an annotated analogsignal.
+
+{{pandora_example_signal.png}}
+
+== Model for Metadata
+
 
