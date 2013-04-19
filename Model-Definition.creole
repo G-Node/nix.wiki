@@ -254,8 +254,16 @@ provided by the linked DataArray.
 
 |=Name              |=Type                           |
 |id                 |String                          |
-|link_type          |Enum {tagged, untagged, idexed} |
+|link_type          |Enum {tagged, untagged, indexed} |
 |data               |DataArray                       |
+
+The //link_type// can assume one of the three values defined in the enumeration:
+
+**tagged** indicates that position and extend of the Tag entity are also applied to the data used as a representation.
+
+**untagged** indicates that the complete data references in this Representation is to taken into account.
+
+**indexed** indicates that the representation has to be accessed according to the index of the respective position entry.
 
 
 === data (obligatory)
