@@ -147,21 +147,44 @@ Dimensions //Set//, //Range//, and //Sample// can only be defined inside the gro
 }}}
 
 
-=== Tag
+=== Tags
+We define two types of tags which can be used to tag data in two different forms, //Simple Tag// and //Data Tag//.
 
-Entities of the type //Tag// can only be defined inside first hierarchy level of the group 'tags' of the parent block. The structure of //Tag// objects in a HDF5 file can be defined as depicted below:
+==== Simple Tag
+Entities of the type //Simple Tag// can only be defined inside first hierarchy level of the group 'simple_tags' of the parent block. 
+\\TODO the purpose of this entity
+The structure of a //Simple Tag// in a HDF5 file is defined as depicted below:
 
 {{{
-  group:<tag_id>
+  group:<simple_tag_id>
     attribute:type = string
     attribute:name = string
     attribute:definition = string
     attribute:metadata = string
+    dataset:sources = string[]
     dataset:units = string[]
-    dataset:positions = double[][]
-    dataset:extents = double[][]
-    dataset:references = string[]       // just for now as one dimensional array of ids
-    dataset:representations = string[]  // just for now as one dimensional array of ids
+    dataset:position = double[]
+    dataset:extent = double[]
+    dataset:references = string[]       
+    dataset:representations = string[]  
+}}}
+
+==== Data Tag
+Entities of the type //Data Tag// can only be defined inside first hierarchy level of the group 'data_tags' of the parent block. 
+\\TODO the purpose of this entity
+The structure of a //Data Tag// in a HDF5 file is defined as depicted below:
+{{{
+  group:<data_tag_id>
+    attribute:type = string
+    attribute:name = string
+    attribute:definition = string
+    attribute:metadata = string
+    dataset:sources = string[]
+    dataset:units = string[]
+    dataset:positions = string     //references a Data_Array
+    dataset:extents = string       //references a Data_Array
+    dataset:references = string[]  //references Data_Arrays    
+    dataset:representations = string[]  
 }}}
 
 === Representation
@@ -221,49 +244,128 @@ Representation of the metadata model (odML) in HDF5. Metadata objects can only b
 
 === Value
 
-The //value// actually stores the values of the properties.
+The //values// dataset is a compound dataset that actually stores the values of a property.
 {{{
-  group:<value_id>
-  dataset:value = string
-  attribute:uncertainty = double
-  attribute:filename = string
-  attribute:checksum = string
-  attribute:encoder = string
+  dataset:<value_id>
+    member:value = property.data_type
+    member:uncertainty = double
+    member:filename = string
+    member:checksum = string
+    member:encoder = string
+    member:reference = string
 }}}
 
 == Schematic file structure overview
 
-Empty elements omitted.
+The following listing gives an example how the file structure would look like and indicates how one entity references another. Please note, that empty elements are omitted.
 
 {{{
   root:
     attribute:format = 'pandora'
     attribute:version = '1.0'
-    attribute:created_at = 2013-02-01:..
-    attribute:updated_at = 2013-02-01:..
+    attribute:created_at = 2013-02-01
+    attribute:updated_at = 2013-02-01
+
     group:metadata
-      group:prefix_01
-        attribute:author = 'John Doe'
-        attribute:date = 2013-02-01:..
-        attribute:version = '1.0'
-        attribute:repository = 'http://www...'
-      group:prefix_02
-        attribute:name = 'First Experiment'
-        attribute:type = 'experiment'
-        attribute:definition = '...'
-        attribute:parent_section = 'prefix_01'
+      attribute:author = 'John Doe'
+      attribute:date = '2013-02-01'
+      attribute:version = '1.0'
+      attribute:repository = 'http://www...'
+      group:section_id01
+        attribute:name = 'Session01'
+        attribute:type = 'recording'
         group:properties
-          group:<property_id>
+          group:property_id1
             attribute:name = 'Experimenter'
-            attribute:definition = '...'
             attribute:data_type = 'string'
-            compound:values
-              value = 'John Doe'
-              uncertainty
-              
-      // more sections with properties and values
+            dataset:values
+              member:value = 'John Doe'
+         group:property_id02
+           ...
+      group:section_id02
+        attribute:name = 'Amplifier'
+        attribute:type = 'hardware/amplifier'
+          ...
+      group:section_id03
+        attribute:name = 'Animal01'
+        attribute:type = 'subject'
+          ...
+      group:section_id04
+        attribute:name = 'Cell01'
+        attribute:type = 'cell'
+        attribute:parent_section = 'section_id03'
+          ...
+
     group:data
-      ...
+      block:block_id01
+
+        group:data_arrays
+          group:data_array_id01
+            attribute:name = 'My first recording.'
+            attribute:type = 'analog_signal'
+            attribute:label = 'voltage'
+            attribute:unit = 'mV'
+            attribute:metadata = 'section_id01'
+            dataset:data = <data_type>[]...n
+            group:dimensions
+              group:dimension_id01
+                attribute:order = '0'
+                attribute:dimension_type = 'sample'
+                attribute:label = 'time'
+                attribute:unit = 's'
+                attribute:sampling_interval = '0.001'
+                attribute:offset = '0.0'
+          group:data_array_id02
+            attribute:name = '1st spike waveform'
+            attribute:type = 'analog_signal'
+            attribute:definition = 'Waveform of the spike, plus 2 ms before spike'
+            attribute:label = 'voltage'
+            attribute:unit = 'mV'
+            dataset:data = <data_type>[]...n 
+            group:dimensions
+              group:dimension_id02
+                attribute:order = '0'
+                attribute:dimension_type = 'sample'
+                attribute:label = 'time'
+                attribute:unit = 's'
+                attribute:sampling_interval = 0.001
+                attribute:offset = -0.002
+        
+        group:data_tags
+           []
+
+        group:representations
+          group:representation_id01
+            attribute:link_type = 'untagged'
+            attribute:data = data_array_id02
+ 
+        group:simple_tags
+          group:simple_tag_id01
+            attribute:name = 'spike01'
+            attribute:type = 'spiketime'
+            dataset:position = [0.254]
+            dataset:units = ['s']
+            dataset:extent = [0.0]
+            dataset:references = ['data_array_id01']       
+            dataset:representations = ['representation_id01'] 
+
+        group:sources
+          group:source_id01
+             attribute:type = 'hardware'
+             attribute:name = 'Amplifier'
+             attribute:metadata = 'section_id02'
+          group:source_id02
+             attribute:type = 'subject'
+             attribute:name = 'Animal01'
+             attribute:metadata = 'section_id03'
+          group:source_id03
+             attribute:type = 'neuron'
+             attribute:name = 'Cell01'
+             attribute:metadata = 'section_id04'
+             attribute:parent_source = 'source_id02'
+
+      block:block_id02
+        ...
 }}} 
 
 
