@@ -240,6 +240,49 @@ have a defined position, but also a waveform. This kind of data that is associat
 be defined by another DataArray referenced in the field representations. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
 like spike width and height).
 
+== DataTag
+
+DataTag entities are the second type of tags to annotate data. In contrast to the SimpleTag the DataTag is used to annotate at multiple positions and with multiple extends. 
+
+|=Name              |=Type             |
+|id                 |String            |
+|type               |String            |
+|name               |String            |
+|definition         |String            |
+|metadata           |Section           |
+|positions          |DataArray         |
+|extents            |DataArray         |
+|sources            |Source[]          |
+|block              |Block             | 
+|references         |DataArray[]       |
+|representations    |Representation  []|
+
+
+=== metadata (optional) 
+
+This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
+
+=== positions (obligatory)
+
+A DataArray pointing to a positions in all referenced
+DataArray objects (field //references//). The dimensionality of the positions DataArray must match that of the referenced DataArrays.
+
+=== extents (optional)
+
+The DataArray defines the extents of series of but intervals. The dimensionality of the extent must match that of the referenced DataArray and the number of entries in the first dimension must match the positions DataArray.
+
+=== references (obligatory)
+
+Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
+
+=== representations (optional)
+
+Array of Representation entities. Each DataTag itself
+may contain some data. For example: A detected spike in a referenced signal, may not only
+have a defined position, but also a waveform. This kind of data that is associated with a Tag can
+be defined by another DataArray referenced in the field representations. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
+like spike width and height).
+
 
 == Representation
 
