@@ -179,13 +179,12 @@ This entry may be used to define a starting point
 different from 0. The offset is given in terms of the specified unit.
 
 
-== Tag
+== SimpleTag
 
-Tag entities are used to annotate the data. A tag can be
+SimpleTag entities are used to annotate the data. A SimpleTag can be
 a variety of things from events one wants to mark or the
-presentation of a certain stimulus etc. Thus, tags have a
-starting positions and extents.
-
+presentation of a certain stimulus etc. Thus, they have a
+starting position and an extent.
 
 |=Name              |=Type             |
 |id                 |String            |
@@ -193,34 +192,31 @@ starting positions and extents.
 |name               |String            |
 |definition         |String            |
 |metadata           |Section           |
-|positions          |Double[][]        |
-|extents            |Double[][]        |
+|position           |Double[]          |
+|extent             |Double[]          |
+|units              |String[]          |
 |sources            |Source[]          |
-|references         |DataArray[][]     |
-|representations    |Representation[][]|
+|block              |Block             | 
+|references         |DataArray[]       |
+|representations    |Representation  []|
 
 
 === metadata (optional) 
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
-=== positions (obligatory)
+=== position (obligatory)
 
-A 2-dimensional array of
-double values pointing to positions in all associated
-DataArray objects defined by the field references. In
+An array of double values pointing to a position in all associated
+DataArray objects defined by the field //references//. In
 order to define a specific coordinate in the referenced
-DataArray objects the length of the position array in the
-second dimension should correspond to the number of
+DataArray objects the length of the position array must correspond to the number of
 dimensions in the referenced DataArrays.
 
 === extents (optional)
 
-If the Tag defines not only a position but an interval, this 2-dimensional array of double
-values defines the length of this interval. The number of
-entries in the first dimension must match the number of
-positions. The number of entries along the second dimension must match the number of dimensions in the
-reference DataArrays.
+If the Tag defines not only a position but an interval, this  array of double
+values defines the length of this interval. The number of entries along the second dimension must match the number of dimensions in the referenced DataArrays.
 
 === references (obligatory)
 
@@ -228,17 +224,17 @@ Tag objects can reference one or many DataArray entities for each position entry
 
 === units (optional)
 
-Array of SI units that specifies the units in which positions and extents are
+Array of SI units that specifies the units in which //position// and //extent// are
 given. In combination with the dimensions definition of each referenced DataArray and the
 values defined in position and extent this set of units can be used to calculate the array indices
-for the positions and extents inside referenced data. In order to achieve this, it is necessary that
+for the position and extent inside referenced data. In order to achieve this, it is necessary that
 the units defined in a Tag can be mapped to the units of the referenced DataArray (e.g. seconds
 to milliseconds). If a unit for one or more dimensions of the DataArray is unset or has the value
 ’none’ the corresponding entries for position or extent are interpreted directly as array indices.
 
 === representations (optional)
 
-2-dimensional array of Representation entities. Each Tag itself
+Array of Representation entities. Each SimpleTag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
 have a defined position, but also a waveform. This kind of data that is associated with a Tag can
 be defined by another DataArray referenced in the field representations. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
