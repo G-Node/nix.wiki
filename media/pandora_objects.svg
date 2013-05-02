@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/PR-SVG-20010719/DTD/svg10.dtd">
+<svg width="24cm" height="31cm" viewBox="78 78 465 620" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g>
+    <rect style="fill: #e9e9ff" x="80" y="80" width="225.6" height="28"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #000000" x="80" y="80" width="225.6" height="28"/>
+    <text font-size="16" style="fill: #0000ff;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="192.8" y="99">Block</text>
+    <rect style="fill: #e9e9ff" x="80" y="108" width="225.6" height="84"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #000000" x="80" y="108" width="225.6" height="84"/>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="83.5" y="122">+id = block_6i88nenovvm86ofr</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="83.5" y="138">+type = recording</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="83.5" y="154">+name = 2013-04-09-aa</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="83.5" y="170">+date = 2013-04-09</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="83.5" y="186">+definition</text>
+  </g>
+  <g>
+    <rect style="fill: #e9e9ff" x="107" y="379" width="387.3" height="28"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #4356a7" x="107" y="379" width="387.3" height="28"/>
+    <text font-size="16" style="fill: #0000ff;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="300.65" y="398">DataArray</text>
+    <rect style="fill: #e9e9ff" x="107" y="407" width="387.3" height="164"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #4356a7" x="107" y="407" width="387.3" height="164"/>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="421">+id = data_array_br33arrarii1a2ss</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="437">+type = spiketime</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="453">+name = spike response</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="469">+definition = The times at which ...</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="485">+unit = ms</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="501">+label = time</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="517">+data = [4.5, 10.5, 18.0, 25.0, 32.0, 39.0, 45.5]</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="533">+data_type = double</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="549">+sources = [source_2aknpssonh163cg2]</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="110.5" y="565">+dimensions = [set_t48u156f0g8t8627]</text>
+  </g>
+  <g>
+    <rect style="fill: #e9e9ff" x="220" y="240" width="233.3" height="28"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #2f8f3f" x="220" y="240" width="233.3" height="28"/>
+    <text font-size="16" style="fill: #0000ff;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="336.65" y="259">Source</text>
+    <rect style="fill: #e9e9ff" x="220" y="268" width="233.3" height="68"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #2f8f3f" x="220" y="268" width="233.3" height="68"/>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="223.5" y="282">+id = source_2aknpssonh163cg2</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="223.5" y="298">+type = subject/cell</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="223.5" y="314">+name = Neuron01</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="223.5" y="330">+definition</text>
+  </g>
+  <g>
+    <rect style="fill: #e9e9ff" x="268" y="633" width="210.2" height="28"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #4356a7" x="268" y="633" width="210.2" height="28"/>
+    <text font-size="16" style="fill: #0000ff;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="373.1" y="652">Dimension (Sample)</text>
+    <rect style="fill: #e9e9ff" x="268" y="661" width="210.2" height="36"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 3; stroke: #4356a7" x="268" y="661" width="210.2" height="36"/>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="271.5" y="675">+id = set_t48u156f0g8t8627</text>
+    <text font-size="12.8" style="fill: #0000ff;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="271.5" y="691">+labels = trial 1</text>
+  </g>
+  <g>
+    <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #7f7f7f" points="192.8,192 192.8,254 220,254 "/>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="206.4" y="250"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="196.8" y="204"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:end;font-family:monospace;font-style:normal;font-weight:normal" x="216" y="250"></text>
+  </g>
+  <g>
+    <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #7f7f7f" points="192.8,192 192.8,213 86,213 86,393 107,393 "/>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="139.4" y="209"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="196.8" y="204"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:end;font-family:monospace;font-style:normal;font-weight:normal" x="103" y="389"></text>
+  </g>
+  <g>
+    <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #7f7f7f" points="300.65,571 300.65,592 247,592 247,647 268,647 "/>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="273.825" y="588"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="304.65" y="583"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:end;font-family:monospace;font-style:normal;font-weight:normal" x="264" y="643"></text>
+  </g>
+  <g>
+    <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #7f7f7f" points="494.3,545 541,545 541,254 453.3,254 "/>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="543" y="395.5"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="498.3" y="541"></text>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:monospace;font-style:normal;font-weight:normal" x="457.3" y="250"></text>
+  </g>
+</svg>

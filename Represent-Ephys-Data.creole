@@ -10,5 +10,10 @@ Due to its generic character of the Pandora data model, there is not one single 
 
 ==== Storing Spiketrains
 
+{{media/pandora_objects_example_spikes.png}}
 
-==== Tag an Analgsignal with a Spiketrain
+[[Example HDF5 file|media/pandora_objects_example_spikes.h5]]
+
+==== Combine a Signal and a Spiketrain uding a DataTag
+
+/TODO: more examples for ephys data/
