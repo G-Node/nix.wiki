@@ -1,8 +1,10 @@
 === Overview
 
-Due to its generic character of the Pandora data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the Pandora model.
+Due to its generic character of the //Pandora// data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model.
 
 ==== Storing Signal Data
+
+//TODO: Text//
 
 {{media/pandora_objects_example_signal.png}}
 
@@ -10,10 +12,12 @@ Due to its generic character of the Pandora data model, there is not one single 
 
 ==== Storing Spiketrains
 
+//TODO: Text//
+
 {{media/pandora_objects_example_spikes.png}}
 
 [[Example HDF5 file|media/pandora_objects_example_spikes.h5]]
 
-==== Combine a Signal and a Spiketrain uding a DataTag
+==== Combine Signals and Spiketrain using a DataTag
 
-/TODO: more examples for ephys data/
+//TODO: more examples for ephys data//
