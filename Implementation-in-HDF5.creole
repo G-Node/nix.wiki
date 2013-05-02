@@ -20,7 +20,6 @@ For datasets the following annotations are used:
 
 {{{
 
-{{{
   dataset:<name> = <type>[]            // dataset with one dimension
   dataset:<name> = <type>[][]          // dataset with two dimensions
   dataset:<name> = <type>[] ... n      // dataset with n dimensions
