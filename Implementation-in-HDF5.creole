@@ -180,7 +180,6 @@ The structure of a //Data Tag// in a HDF5 file is defined as depicted below:
     attribute:definition = string
     attribute:metadata = string
     dataset:sources = string[]
-    dataset:units = string[]
     dataset:positions = string     //references a Data_Array
     dataset:extents = string       //references a Data_Array
     dataset:references = string[]  //references Data_Arrays    
