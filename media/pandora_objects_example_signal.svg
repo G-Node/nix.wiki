@@ -14,13 +14,21 @@
    height="744.09448"
    id="svg3119"
    version="1.1"
-   inkscape:version="0.48.3.1 r9886"
+   inkscape:version="0.47 r22583"
    sodipodi:docname="pandora_objects_example_signal.svg"
-   inkscape:export-filename="/home/stoewer/Entwicklung/PandoraWiki/media/pandora_objects_example_signal.png"
+   inkscape:export-filename="/home/grewe/projects/INCFDataFormat/pandora.wiki/media/pandora_objects_example_signal.png"
    inkscape:export-xdpi="69.540001"
    inkscape:export-ydpi="69.540001">
   <defs
-     id="defs3121" />
+     id="defs3121">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 372.04724 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="1052.3622 : 372.04724 : 1"
+       inkscape:persp3d-origin="526.18109 : 248.03149 : 1"
+       id="perspective207" />
+  </defs>
   <sodipodi:namedview
      id="base"
      pagecolor="#ffffff"
@@ -30,13 +38,13 @@
      inkscape:pageshadow="2"
      inkscape:zoom="0.95219224"
      inkscape:cx="534.12723"
-     inkscape:cy="312.6385"
+     inkscape:cy="310.53808"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="g26"
      showgrid="false"
-     inkscape:window-width="1631"
-     inkscape:window-height="1026"
-     inkscape:window-x="49"
+     inkscape:window-width="1680"
+     inkscape:window-height="975"
+     inkscape:window-x="0"
      inkscape:window-y="24"
      inkscape:window-maximized="1" />
   <metadata
@@ -178,7 +186,7 @@
          style="font-size:12.80000019px;font-style:normal;font-weight:normal;text-anchor:start;fill:#0000ff;font-family:monospace"
          x="223.5"
          y="454"
-         id="text42">+membrane voltage = Signal 1</text>
+         id="text42">+name = membrane voltage</text>
       <text
          font-size="12.8"
          style="font-size:12.80000019px;font-style:normal;font-weight:normal;text-anchor:start;fill:#0000ff;font-family:monospace"

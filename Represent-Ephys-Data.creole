@@ -1,10 +1,11 @@
 === Overview
 
-Due to its generic character of the //Pandora// data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model.
+Due to its generic character of the //Pandora// data model, there are little restrictions on the way how certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains are represented. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model.
+Pleas note that the definitions made in these examples are not built of concrete.
 
 ==== Storing Signal Data
 
-//TODO: Text//
+This first example shows how a simple analog signal, the recording of some potential, is stored in the data model. The main organizational entity is the *Block* object. In our example the block is of the "recording" //type// and provides some information about the recording //date// and gives it a //name//. Hierarchically below are *Source* entity, in this case of the //type// "subject/cell" representing the recorded neuron, and the **DataArray** which contains the actual data. The //type// of the **DataArray** contains the //type// ("analogsignal") and the //definition// of this type (i.e. "Measurements of a quantity that were sampled in regular sampling intervals"). While the //unit// and the //label// used for plotting the data are stored in the DataArray, the sampling of the time axis is defined in the **Dimension** object.  
 
 {{media/pandora_objects_example_signal.png}}
 
