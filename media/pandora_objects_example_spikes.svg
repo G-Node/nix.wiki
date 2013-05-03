@@ -13,13 +13,35 @@
    height="744.09448"
    id="svg3119"
    version="1.1"
-   inkscape:version="0.48.3.1 r9886"
+   inkscape:version="0.47 r22583"
    sodipodi:docname="pandora_objects_example_spikes.svg"
    inkscape:export-filename="/home/stoewer/Entwicklung/PandoraWiki/media/pandora_objects_example_spikes.png"
    inkscape:export-xdpi="69.919334"
    inkscape:export-ydpi="69.919334">
   <defs
-     id="defs3121" />
+     id="defs3121">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 372.04724 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="1052.3622 : 372.04724 : 1"
+       inkscape:persp3d-origin="526.18109 : 248.03149 : 1"
+       id="perspective188" />
+    <inkscape:perspective
+       id="perspective3099"
+       inkscape:persp3d-origin="0.5 : 0.33333333 : 1"
+       inkscape:vp_z="1 : 0.5 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 0.5 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3126"
+       inkscape:persp3d-origin="0.5 : 0.33333333 : 1"
+       inkscape:vp_z="1 : 0.5 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 0.5 : 1"
+       sodipodi:type="inkscape:persp3d" />
+  </defs>
   <sodipodi:namedview
      id="base"
      pagecolor="#ffffff"
@@ -27,15 +49,15 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.95219224"
-     inkscape:cx="505.52113"
-     inkscape:cy="354.64683"
+     inkscape:zoom="2.6932064"
+     inkscape:cx="286.67977"
+     inkscape:cy="277.30355"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="g58"
      showgrid="true"
-     inkscape:window-width="1631"
-     inkscape:window-height="1026"
-     inkscape:window-x="49"
+     inkscape:window-width="1680"
+     inkscape:window-height="975"
+     inkscape:window-x="0"
      inkscape:window-y="24"
      inkscape:window-maximized="1"
      inkscape:snap-grids="false">
@@ -51,7 +73,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -65,444 +87,348 @@
        style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
        transform="matrix(0,-0.88139405,0.88139405,0,527.02871,643.95755)" />
     <g
-       id="g4428"
-       transform="translate(0,-90)">
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g28"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path30"
-           d="m 68.1,417.9 506.9,0" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g34"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path36"
-           d="m 68.1,417.9 -4.5,0"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g38"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,422.4)">
-          <text
-             id="text40-3">0</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g50"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path52"
-           d="m 68.1,351 -4.5,0"
-           style="stroke-width:1.72412491" />
-        <g
-           id="g54"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,355.5)" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g66"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path68"
-           d="m 68.1,284.2 -4.5,0"
-           style="stroke-width:1.72412491" />
-        <g
-           id="g70"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,288.7)" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g82"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path84"
-           d="m 68.1,217.3 -4.5,0"
-           style="stroke-width:1.72412491" />
-        <g
-           id="g86"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,221.8)" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g98-2"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path100"
-           d="m 68.1,150.4 -4.5,0"
-           style="stroke-width:1.72412491" />
-        <g
-           id="g102"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,154.9)" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g114"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path116"
-           d="m 68.1,83.6 -4.5,0"
-           style="stroke-width:1.72412491" />
-        <g
-           id="g118-4"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,88.1)" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g124"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path126"
-           d="m 68.1,16.7 506.9,0" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g130"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path132"
-           d="m 68.1,16.7 -4.5,0"
-           style="stroke-width:1.72412491" />
-        <g
-           id="g134"
-           style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(55.3,21.2)" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g140"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path142"
-           d="m 68.1,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g146"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path148"
-           d="m 68.1,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g150"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(68.1,444.9)">
-          <text
-             id="text152">0</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g156"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path158"
-           d="m 118.8,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g162"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path164"
-           d="m 118.8,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g166"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(118.8,444.9)">
-          <text
-             id="text168">5</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g172"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path174"
-           d="m 169.5,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g178"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path180"
-           d="m 169.5,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g182"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(169.5,444.9)">
-          <text
-             id="text184">10</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g188"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path190"
-           d="m 220.2,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g194"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path196"
-           d="m 220.2,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g198"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(220.2,444.9)">
-          <text
-             id="text200">15</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g204"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path206"
-           d="m 270.9,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g210"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path212"
-           d="m 270.9,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g214"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(270.9,444.9)">
-          <text
-             id="text216">20</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g220"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path222"
-           d="m 321.6,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g226"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path228"
-           d="m 321.6,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g230"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(321.6,444.9)">
-          <text
-             id="text232">25</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g236"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path238"
-           d="m 372.2,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g242"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path244"
-           d="m 372.2,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g246"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(372.2,444.9)">
-          <text
-             id="text248">30</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g252"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path254"
-           d="m 422.9,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g258"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path260"
-           d="m 422.9,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g262"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(422.9,444.9)">
-          <text
-             id="text264">35</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g268"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path270"
-           d="m 473.6,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g274"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path276"
-           d="m 473.6,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g278"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(473.6,444.9)">
-          <text
-             id="text280">40</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g284"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path286"
-           d="m 524.3,417.9 0,-401.2" />
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.88139405,511.51617,452.43062)"
-         id="g290"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path292"
-           d="m 524.3,417.9 0,4.5"
-           style="stroke-width:1.13456631" />
-        <g
-           id="g294"
-           style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
-           transform="translate(524.3,444.9)">
-          <text
-             id="text296">45</text>
-        </g>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g300"
-         style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           style="stroke:#808080;stroke-width:0.86206245"
-           inkscape:connector-curvature="0"
-           id="path302"
-           d="M 575,417.9 575,16.7" />
-      </g>
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g28"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
       <path
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter"
-         d="m 1018.3177,820.76519 0,3.96628"
-         id="path308"
+         d="m 68.1,417.9 506.9,0"
+         id="path30"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g82"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         style="stroke-width:1.72412491"
+         d="m 68.1,217.3 -4.5,0"
+         id="path84"
          inkscape:connector-curvature="0" />
       <g
-         transform="matrix(0.88139405,0,0,0.88139405,1018.3177,844.56283)"
-         style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
-         id="g310">
-        <text
-           id="text312">50</text>
-      </g>
+         transform="translate(55.3,221.8)"
+         style="font-size:15px;text-anchor:end;fill:#000000;stroke:none;font-family:Arial"
+         id="g86" />
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g124"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
       <path
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter"
-         d="m 571.5391,667.73964 0,153.02554 446.7786,0 0,-153.02554 -446.7786,0 z"
-         id="path314"
+         d="m 68.1,16.7 506.9,0"
+         id="path126"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g140"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 68.1,417.9 0,-401.2"
+         id="path142"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g146"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 68.1,417.9 0,4.5"
+         id="path148"
          inkscape:connector-curvature="0" />
       <g
-         transform="matrix(0.88139405,0,0,0.88139405,794.88436,868.36047)"
-         style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
-         id="g320">
+         transform="translate(68.1,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g150">
         <text
-           id="text322">time [ms]</text>
-      </g>
-      <g
-         transform="matrix(0.88139405,0,0,0.38167385,511.51617,661.26369)"
-         id="g334"
-         style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.72412491;stroke-linecap:butt;stroke-linejoin:miter">
-        <path
-           inkscape:connector-curvature="0"
-           id="path336"
-           d="m 68.1,16.7 0,401.2 506.9,0 0,-401.2 -506.9,0 z"
-           style="stroke-width:1.72412491" />
+           id="text152">0</text>
       </g>
     </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g156"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 118.8,417.9 0,-401.2"
+         id="path158"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g162"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 118.8,417.9 0,4.5"
+         id="path164"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(118.8,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g166">
+        <text
+           id="text168">5</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g172"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 169.5,417.9 0,-401.2"
+         id="path174"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g178"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 169.5,417.9 0,4.5"
+         id="path180"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(169.5,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g182">
+        <text
+           id="text184">10</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g188"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 220.2,417.9 0,-401.2"
+         id="path190"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g194"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 220.2,417.9 0,4.5"
+         id="path196"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(220.2,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g198">
+        <text
+           id="text200">15</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g204"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 270.9,417.9 0,-401.2"
+         id="path206"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g210"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 270.9,417.9 0,4.5"
+         id="path212"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(270.9,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g214">
+        <text
+           id="text216">20</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g220"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 321.6,417.9 0,-401.2"
+         id="path222"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g226"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 321.6,417.9 0,4.5"
+         id="path228"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(321.6,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g230">
+        <text
+           id="text232">25</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g236"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 372.2,417.9 0,-401.2"
+         id="path238"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g242"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 372.2,417.9 0,4.5"
+         id="path244"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(372.2,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g246">
+        <text
+           id="text248">30</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g252"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 422.9,417.9 0,-401.2"
+         id="path254"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g258"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 422.9,417.9 0,4.5"
+         id="path260"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(422.9,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g262">
+        <text
+           id="text264">35</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g268"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 473.6,417.9 0,-401.2"
+         id="path270"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g274"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 473.6,417.9 0,4.5"
+         id="path276"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(473.6,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g278">
+        <text
+           id="text280">40</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g284"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="m 524.3,417.9 0,-401.2"
+         id="path286"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <g
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1.13456631;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g290"
+       transform="matrix(0.88139405,0,0,0.88139405,511.51617,362.43062)">
+      <path
+         style="stroke-width:1.13456631"
+         d="m 524.3,417.9 0,4.5"
+         id="path292"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(524.3,444.9)"
+         style="font-size:15px;text-anchor:middle;fill:#000000;stroke:none;font-family:Arial"
+         id="g294">
+        <text
+           id="text296">45</text>
+      </g>
+    </g>
+    <g
+       style="color:#808080;fill:none;stroke:currentColor;stroke-width:0.86206245;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g300"
+       transform="matrix(0.88139405,0,0,0.38167385,511.51617,571.26369)">
+      <path
+         d="M 575,417.9 575,16.7"
+         id="path302"
+         inkscape:connector-curvature="0"
+         style="stroke:#808080;stroke-width:0.86206245" />
+    </g>
+    <path
+       inkscape:connector-curvature="0"
+       id="path308"
+       d="m 1018.3177,730.76519 0,3.96628"
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter" />
+    <g
+       id="g310"
+       style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
+       transform="matrix(0.88139405,0,0,0.88139405,1018.3177,754.56283)">
+      <text
+         id="text312">50</text>
+    </g>
+    <path
+       inkscape:connector-curvature="0"
+       id="path314"
+       d="m 571.5391,577.73964 0,153.02554 446.7786,0 0,-153.02554 -446.7786,0 z"
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter" />
+    <g
+       id="g320"
+       style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
+       transform="matrix(0.88139405,0,0,0.88139405,794.88436,778.36047)">
+      <text
+         id="text322">time [ms]</text>
+    </g>
+    <path
+       inkscape:connector-curvature="0"
+       id="path336"
+       d="m 571.5391,577.63764 0,153.12755 446.7786,0 0,-153.12755 -446.7786,0 z"
+       style="color:#000000;fill:none;stroke:currentColor;stroke-width:0.99999994;stroke-linecap:butt;stroke-linejoin:miter" />
     <path
        style="opacity:0.5;fill:none;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:9.00000004, 9.00000004;stroke-dashoffset:0"
        d="m 485.76507,356.06773 0,566.1485 0,0"
@@ -981,5 +907,18 @@
        d="m 976,583.36218 0,140"
        id="path4528-30"
        inkscape:connector-curvature="0" />
+    <g
+       id="g320-0"
+       style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
+       transform="matrix(-0.00865367,-0.88135157,0.88135157,-0.00865367,542.92063,648.78194)" />
+    <g
+       id="g320-5"
+       style="font-size:15px;text-anchor:middle;color:#000000;fill:#000000;stroke:none;font-family:Arial"
+       transform="matrix(0.88139405,0,0,0.88139405,537.95897,656.25659)">
+      <text
+         id="text322-5"
+         x="15.58698"
+         y="2.5276184">trial1</text>
+    </g>
   </g>
 </svg>

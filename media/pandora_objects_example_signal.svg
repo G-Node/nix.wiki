@@ -38,7 +38,7 @@
      inkscape:pageshadow="2"
      inkscape:zoom="0.95219224"
      inkscape:cx="534.12723"
-     inkscape:cy="310.53808"
+     inkscape:cy="308.43766"
      inkscape:document-units="px"
      inkscape:current-layer="g26"
      showgrid="false"
@@ -204,7 +204,7 @@
          style="font-size:12.80000019px;font-style:normal;font-weight:normal;text-anchor:start;fill:#0000ff;font-family:monospace"
          x="223.5"
          y="502"
-         id="text48">+label = volatage</text>
+         id="text48">+label = voltage</text>
       <text
          font-size="12.8"
          style="font-size:12.80000019px;font-style:normal;font-weight:normal;text-anchor:start;fill:#0000ff;font-family:monospace"

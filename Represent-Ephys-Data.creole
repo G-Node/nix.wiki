@@ -5,20 +5,23 @@ Pleas note that the definitions made in these examples are not built of concrete
 
 ==== Storing Signal Data
 
-This first example shows how a simple analog signal, the recording of some potential, is stored in the data model. The main organizational entity is the *Block* object. In our example the block is of the "recording" //type// and provides some information about the recording //date// and gives it a //name//. Hierarchically below are *Source* entity, in this case of the //type// "subject/cell" representing the recorded neuron, and the **DataArray** which contains the actual data. The //type// of the **DataArray** contains the //type// ("analogsignal") and the //definition// of this type (i.e. "Measurements of a quantity that were sampled in regular sampling intervals"). While the //unit// and the //label// used for plotting the data are stored in the DataArray, the sampling of the time axis is defined in the **Dimension** object.  
+This first example shows how a simple analog signal, the recording of some potential, is stored in the data model. The main organizational entity is the **Block** object. In our example the block is of the "recording" //type// and provides some information about the recording //date// and gives it a //name//. Hierarchically below are **Source** entity, in this case of the //type// "subject/cell" representing the recorded neuron, and the **DataArray** which contains the actual data. The //type// of the **DataArray** contains the //type// ("analogsignal") and the //definition// of this type (i.e. "Measurements of a quantity that were sampled in regular sampling intervals"). While the //unit// and the //label// used for plotting the data are stored in the DataArray, the sampling of the time axis is defined in the **Sample** object.  
 
+The figure is a visual representation of the data stored in the example hdf5 file linked below. 
 {{media/pandora_objects_example_signal.png}}
 
 [[Example HDF5 file|media/pandora_objects_example_signal.h5]]
 
-==== Storing Spiketrains
+==== Storing Spiketimes
+Suppose we did the same recording as shown in the previous example but simply recorded the times at which action potentials were detected by some mechanism. The file layput is the very similar, the only differnces are in the **DataArray** object and the related **Dimension**. The **DataArray** is now of the //type// "spiketime". In this case the data entries themselves represent the time. Accordingly, the //unit// is a time unit ("ms") and the axis //label// is "time". The Dimension object is now a **Set** that only provides a //label//  used for a categorical annotation of the y-axis in the figure below.
 
-//TODO: Text//
 
 {{media/pandora_objects_example_spikes.png}}
 
 [[Example HDF5 file|media/pandora_objects_example_spikes.h5]]
 
-==== Combine Signals and Spiketrain using a DataTag
+==== Combine Signals and Spiketimes using a DataTag
+
+
 
 //TODO: more examples for ephys data//
