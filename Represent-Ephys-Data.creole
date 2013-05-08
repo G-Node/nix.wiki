@@ -20,8 +20,23 @@ Suppose we did the same recording as shown in the previous example but simply re
 
 [[Example HDF5 file|media/pandora_objects_example_spikes.h5]]
 
+==== Combine Signal Data with Stimulus Data using a SimpleTag
+Often the stimulus waveform needs to stored along with the data. In this example, some white noise amplitude modulation has been presented and the cellular response has been measured. Representing this in the pandora data model can be achieved by storing recorded response and stimulus in a **DataArrays** and using a **SimpleTag** to create the link between both. The **SimpleTag** is of the //type// "stimulus". It //references// the **DataArray** containing the recorded singal and marks the starting //position// and temporal //extent// for the segment in which the stimulus was presented. The stimulus waveform itself is considered beeing a **Representation** of the described stimulus, that mean the //representations// field of the tag contains the id of the **Representation**. This links to the **DataArray** using the //data// field and notes that //position// and //extent// of the **SimpleTag** should be applied to the stimulus as well. The following figure shows the file layout for such an example.
+
+{{media/pandora_objects_example_combined_signal_stimulus.png}}
+
+[[Example HDF5 file|media/pandora_objects_example_combined_signal_stimulus.h5]]
+ 
+
 ==== Combine Signals and Spiketimes using a DataTag
+If both kind of signals are recorded and stored the recorded signal is considered the origin and the spike times a representation of one aspect of the recording. To represent such situations the original signal is tagged with a **DataTag**. The **DataTag** marks a series of positions in the data stored in the **DataArray** referenced with the //references// field. The positions are themselves stored in a **DataArray** object which is references using the //positions// field of the **DataTag**. Since the spike times are mere pointers to instances of time with no temporal extent, the extent field is left empty and is omitted in the figure below.      
+
+{{media/pandora_objects_example_combined_spikes_signal.png}}
+
+[[Example HDF5 file|media/pandora_objects_example_combined_spikes_signal.h5]]
 
 
 
-//TODO: more examples for ephys data//
+==== Adding Metadata 
+
+TODO
