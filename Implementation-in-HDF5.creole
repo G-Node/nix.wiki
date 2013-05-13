@@ -1,5 +1,5 @@
 In this section we want to describe how the previously described model for data and metadata can be stored in a [[HDF5|http://www.hdfgroup.org/HDF5/]] file. HDF5 provides three elements that define the structure of the format. A //group// can contain zero or more //group//, //dataset// or //attribute// objects. An //attribute// in HDF5 is represented by a name and one ore more values of the same datatype. The probably most important structuring element in HDF5 is the //dataset//: it can contain arbitrary data in a multidimensional array and stores information about its dimensionality, data type and a name. A //dataset// may further contain zero or more //attributes//.
-Since all elements defined in HDF5 have a name, they can be references by a [[path|http://www.hdfgroup.org/HDF5/Tutor/fileorg.html]].
+Since all elements defined in HDF5 have a name, they can be referenced by a [[path|http://www.hdfgroup.org/HDF5/Tutor/fileorg.html]].
 
 == Notation
 
@@ -33,6 +33,8 @@ For datasets the following annotations are used:
 
   * All HDF5 elements representing an entity of the model for data or metadata are named with their //id//.
   * All optional attributes that are empty or set to NULL have to be omitted.
+  * 1 - n connections in the data model are represented in a nested, tree-like, structure in HDF5.
+  * n - m connections are represented in a flat way. 
 
 
 == File Structure
@@ -72,10 +74,10 @@ Entities of the type //Block// can only be stored at the first hierarchy level a
       // all sources in this block
     group:data_arrays
       // all data arrays in this block
-    group:tags
-      // all tags in this block
-    group: representations
-      // all representations in this block
+    group:data_tags
+      // all data tags in this block
+    group:simple_tags
+      // all simple tags in this block
 }}}
 
 === DataArray
@@ -165,7 +167,7 @@ The structure of a //Simple Tag// in a HDF5 file is defined as depicted below:
     dataset:position = double[]
     dataset:extent = double[]
     dataset:references = string[]       
-    dataset:representations = string[]  
+    group:representations   
 }}}
 
 ==== Data Tag
@@ -182,7 +184,7 @@ The structure of a //Data Tag// in a HDF5 file is defined as depicted below:
     dataset:positions = string     //references a Data_Array
     dataset:extents = string       //references a Data_Array
     dataset:references = string[]  //references Data_Arrays    
-    dataset:representations = string[]  
+    group:representations
 }}}
 
 === Representation
@@ -226,6 +228,7 @@ Representation of the metadata model (odML) in HDF5. Metadata objects can only b
     attribute:mapping = string
     attribute:parent_section = string
     group:properties
+    group:sections
 }}}
 
 === Property
@@ -288,11 +291,12 @@ The following listing gives an example how the file structure would look like an
         attribute:name = 'Animal01'
         attribute:type = 'subject'
           ...
-      group:section_id04
-        attribute:name = 'Cell01'
-        attribute:type = 'cell'
-        attribute:parent_section = 'section_id03'
-          ...
+        group:sections
+          group:section_id04
+            attribute:name = 'Cell01'
+            attribute:type = 'cell'
+            attribute:parent_section = 'section_id03'
+            ...
 
     group:data
       block:block_id01
@@ -331,12 +335,7 @@ The following listing gives an example how the file structure would look like an
         
         group:data_tags
            []
-
-        group:representations
-          group:representation_id01
-            attribute:link_type = 'untagged'
-            attribute:data = data_array_id02
- 
+       
         group:simple_tags
           group:simple_tag_id01
             attribute:name = 'spike01'
@@ -345,7 +344,10 @@ The following listing gives an example how the file structure would look like an
             dataset:units = ['s']
             dataset:extent = [0.0]
             dataset:references = ['data_array_id01']       
-            dataset:representations = ['representation_id01'] 
+            group:representations
+              group:representation_id01
+                attribute:link_type = 'untagged'
+                attribute:data = data_array_id02
 
         group:sources
           group:source_id01
