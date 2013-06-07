@@ -208,6 +208,7 @@ Entities of the type //Source// can only be defined inside the group 'sources' o
     attribute:definition = string
     attribute:metadata = string
     attribute:parent_source = string
+    group:sources
 }}}
 
 == Metadata model
@@ -351,18 +352,19 @@ The following listing gives an example how the file structure would look like an
 
         group:sources
           group:source_id01
-             attribute:type = 'hardware'
-             attribute:name = 'Amplifier'
-             attribute:metadata = 'section_id02'
+            attribute:type = 'hardware'
+            attribute:name = 'Amplifier'
+            attribute:metadata = 'section_id02'
           group:source_id02
-             attribute:type = 'subject'
-             attribute:name = 'Animal01'
-             attribute:metadata = 'section_id03'
-          group:source_id03
-             attribute:type = 'neuron'
-             attribute:name = 'Cell01'
-             attribute:metadata = 'section_id04'
-             attribute:parent_source = 'source_id02'
+            attribute:type = 'subject'
+            attribute:name = 'Animal01'
+            attribute:metadata = 'section_id03'
+            group:sources
+              group:source_id03
+                attribute:type = 'neuron'
+                attribute:name = 'Cell01'
+                attribute:metadata = 'section_id04'
+                attribute:parent_source = 'source_id02'
 
       block:block_id02
         ...
