@@ -104,8 +104,7 @@ realizations of Dimension have a label field providing a textual representation 
 
 
 == Set
-
-A dimension of the type //Set// describes a dimension as a quantity of loose values or datasets, where the index of the values in the array doesn't represent a (real) dimension e.g. a set of signals, histogram or a spike train. A //Set// can have a label for each category it defines. It can be used to categorically group the content of the dataset. Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
+The //Set// entity describes a list of values or datasets, where the index of the values in the array doesn't represent a (real) dimension. This can be, for example, a histogram of categorial data, a set of signals, or a list of spike-times. A //Set// can have a label for each data index it defines, e.g. the categories of a histogram. A list of spike times would not define any labels (unless you want to give each individual spike a name). Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
 
 |=Name              |=Type            |
 |id                 |String           |
