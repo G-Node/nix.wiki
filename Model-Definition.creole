@@ -54,8 +54,8 @@ to describe the physical nature of the stored data.
 The type entry can be a string rep-
 resenting the type of data contained in the DataArray.
 Types should be defined in a terminology or ontology to
-allow for standardization. The type of a DataArray ob-
-ject also can be a mime type. In this case data should be
+allow for standardization. The type of a DataArray object
+also can be a mime type. In this case data should be
 a 1-dimensional array containing the raw data of a file.
 
 === metadata (optional)
@@ -64,7 +64,7 @@ This field allows linking the dataArray to arbitrary metadata described in a Sec
 
 === data (obligatory)
 
-his field stores the data as an n-
+This field stores the data as an n-
 dimensional array. Thus, it can be a simple vector or
 an image stack represented as a 3-dimensional matrix.
 The type of the array is specified in the data type field
