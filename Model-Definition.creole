@@ -18,13 +18,13 @@ g-node.org) but this is not a requisite constraint.
 === type (obligatory)
 
 The type of a data object defines the its actual nature. This allows us to
-introduce domain specificity into a general model. We will discuss this below [[see Examples|Model-Definition#examples]].
+introduce domain specificity into a general model. We will discuss this below 
+[[see Examples|Model-Definition#examples]].
 
 === name (optional)
 
 A user provided human-readable specifier for the entity. The name, if
-present, is not obliged to be unique. However, in order to avoid confusion it is strongly rec-
-ommended.
+present, is not obliged to be unique. However, in order to avoid confusion it is strongly recommended.
 
 === definition (optional)
 
@@ -51,8 +51,7 @@ to describe the physical nature of the stored data.
 
 === type (obligatory)
 
-The type entry can be a string rep-
-resenting the type of data contained in the DataArray.
+The type entry can be a string representing the type of data contained in the DataArray.
 Types should be defined in a terminology or ontology to
 allow for standardization. The type of a DataArray object
 also can be a mime type. In this case data should be
@@ -118,8 +117,7 @@ An array of Strings that name the category.
 
 == Range
 
-Range entity is used to specify an axis that has been sam-
-pled at irregular intervals.
+Range entity is used to specify an axis that has been sampled at irregular intervals.
 
 
 |=Name              |=Type            |
@@ -342,7 +340,7 @@ nested into another Source by referencing it in its parent source field. This pr
 
 === metadata (optional)
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]].
+This field allows linking the Source to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]].
 
 
 == Block
@@ -361,8 +359,3 @@ experiment.
 |sources            |Source[]          |
 |data_arrays        |DataArray[]       |
 |tags               |Tag[]             |
-
-
-
-
-
