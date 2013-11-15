@@ -13,9 +13,9 @@
    viewBox="0 0 1238.6599 1092.8574"
    version="1.1"
    id="svg8462"
-   inkscape:version="0.47 r22583"
-   sodipodi:docname="pandora_objects_example_signal_stimulus.svg"
-   inkscape:export-filename="/home/grewe/projects/INCFDataFormat/pandora.wiki/media/pandora_objects_example_combined_spikes_signal.png"
+   inkscape:version="0.48.4 r9939"
+   sodipodi:docname="pandora_objects_example_combined_spikes_signal.svg"
+   inkscape:export-filename="/home/jan/projects/programming/pandora.wiki/media/pandora_objects_example_combined_spikes_signal.png"
    inkscape:export-xdpi="46.501869"
    inkscape:export-ydpi="46.501869">
   <metadata
@@ -39,18 +39,18 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="1680"
-     inkscape:window-height="1023"
+     inkscape:window-width="1440"
+     inkscape:window-height="850"
      id="namedview11073"
      showgrid="false"
      inkscape:object-paths="true"
-     inkscape:zoom="0.51827254"
-     inkscape:cx="431.86804"
-     inkscape:cy="598.43719"
-     inkscape:window-x="1680"
+     inkscape:zoom="2.0730902"
+     inkscape:cx="621.37938"
+     inkscape:cy="117.38593"
+     inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg8462" />
+     inkscape:current-layer="g9681" />
   <defs
      id="defs8464">
     <inkscape:path-effect
@@ -4187,129 +4187,17 @@
     <use
        height="1060"
        width="572"
-       id="use9683"
-       y="1013.5"
-       x="324.56641"
-       xlink:href="#glyph0-6" />
-    <use
-       height="1060"
-       width="572"
-       id="use9685"
-       y="1013.5"
-       x="337.84766"
-       xlink:href="#glyph0-15" />
-    <use
-       height="1060"
-       width="572"
-       id="use9687"
-       y="1013.5"
-       x="343.33594"
-       xlink:href="#glyph0-16" />
-    <use
-       height="1060"
-       width="572"
-       id="use9689"
-       y="1013.5"
-       x="360.01562"
-       xlink:href="#glyph0-14" />
-    <use
-       height="1060"
-       width="572"
-       id="use9691"
-       y="1013.5"
-       x="370.875"
-       xlink:href="#glyph0-17" />
-    <use
-       height="1060"
-       width="572"
-       id="use9693"
-       y="1013.5"
-       x="382.26172"
-       xlink:href="#glyph0-18" />
-    <use
-       height="1060"
-       width="572"
-       id="use9695"
-       y="1013.5"
-       x="391.79297"
-       xlink:href="#glyph0-15" />
-    <use
-       height="1060"
-       width="572"
-       id="use9697"
-       y="1013.5"
-       x="397.28125"
-       xlink:href="#glyph0-3" />
-    <use
-       height="1060"
-       width="572"
-       id="use9699"
-       y="1013.5"
-       x="408.27734"
-       xlink:href="#glyph0-17" />
-    <use
-       height="1060"
-       width="572"
        id="use9701"
        y="1013.5"
        x="419.66406"
        xlink:href="#glyph0-19" />
-    <use
-       height="1060"
-       width="572"
-       id="use9703"
-       y="1013.5"
-       x="425.23047"
-       xlink:href="#glyph0-20" />
-    <use
-       height="1060"
-       width="572"
-       id="use9705"
-       y="1013.5"
-       x="432.53516"
-       xlink:href="#glyph0-12" />
-    <use
-       height="1060"
-       width="572"
-       id="use9707"
-       y="1013.5"
-       x="444.05859"
-       xlink:href="#glyph0-7" />
-    <use
-       height="1060"
-       width="572"
-       id="use9709"
-       y="1013.5"
-       x="454.85938"
-       xlink:href="#glyph0-16" />
-    <use
-       height="1060"
-       width="572"
-       id="use9711"
-       y="1013.5"
-       x="471.53906"
-       xlink:href="#glyph0-21" />
-    <use
-       height="1060"
-       width="572"
-       id="use9713"
-       y="1013.5"
-       x="482.98438"
-       xlink:href="#glyph0-2" />
-    <use
-       height="1060"
-       width="572"
-       id="use9715"
-       y="1013.5"
-       x="488.47266"
-       xlink:href="#glyph0-14" />
-    <use
-       height="1060"
-       width="572"
-       id="use9717"
-       y="1013.5"
-       x="499.33203"
-       xlink:href="#glyph0-22" />
+    <text
+       font-size="16"
+       style="font-size:15.26761341px;font-style:normal;font-weight:700;text-anchor:middle;fill:#0000ff;font-family:sans-serif"
+       x="395.24323"
+       y="1057.4576"
+       id="text84"
+       transform="scale(1.0434659,0.95834468)">Dimension (Set)</text>
   </g>
   <path
      id="path9719"
