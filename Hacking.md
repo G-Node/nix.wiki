@@ -14,7 +14,7 @@ Image
 
 When the user calls a method in "Block" the corresponding method is called in "BlockHDF5" - or any other specific implementation, depending on which template parameter "Block" was given.
 
-## Entity relations
+### Entity relations
 
 The Pandora data entities can have different types of relationships. A Block can have different Sections and Sources, while Sections and Sources can have different "child" Sections or Sources respectively and so on. In general the entities can have 1-n or n-m relationships. 
 sub-entities with 1-n relationship are accessible from their parent entity through "getEntity" and "entities" methods, where "Entity" = the name of the entity, e.g. "getSource" and "sources".
