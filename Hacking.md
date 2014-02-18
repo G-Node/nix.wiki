@@ -1,8 +1,8 @@
-# Contributing to Pandora
+## Contributing to Pandora
 
 The Pandora project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. Therefore we encourage everyone to join the project, share ideas or to pass criticism on the project.
 
-## Design patterns
+### Design patterns
 
 Class hierarchy in Pandora exists in two branches: the interface branch in which all interface classes start with "I" and the templated container branch in which an interface class is passed through as template to the root "ImplContainer" ("implementation container"). On top of both branches follows the actual user API class for interacting with a Pandora entity, e.g. "Block":
 
