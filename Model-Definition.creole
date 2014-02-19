@@ -330,17 +330,27 @@ people to use odML.
 |name               |String            |
 |definition         |String            |
 |metadata           |Section           |
-|parent_source      |Source            |
 
-=== parent_source (optional)
-
-Each Source object may be
-nested into another Source by referencing it in its parent source field. This provides the possibility to define a hierarchy of sources. If, for example, a source represents an electrode array, its children can define and name individual recording channels.
 
 === metadata (optional)
 
 This field allows linking the Source to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]].
 
+== Section
+
+A Section entity allows linking an Entity to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]]
+
+
+|=Name              |=Type             |
+|id                 |String            |
+|type               |String            |
+|name               |String            |
+|definition         |String            |
+
+
+=== parent_section (optional)
+
+Each Section object may be nested into another Section by referencing it in its parent section field. This provides the possibility to define a hierarchy of sections. 
 
 == Block
 
