@@ -346,6 +346,12 @@ A Section entity allows linking an Entity to arbitrary metadata described in a S
 |type               |String            |
 |name               |String            |
 |definition         |String            |
+|mapping            |String            |
+|repository         |String            |
+|link               |Section           |
+|parent_section     |Section           |
+|properties         |Property[]        |
+|sections           |Section[]         |
 
 
 === parent_section (optional)
