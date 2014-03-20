@@ -37,17 +37,18 @@ The core of the data model is the so called DataArray. Its main purpose is to st
 raw data inside an n-dimensional array. Furthermore the DataArray (see Table) provides means
 to describe the physical nature of the stored data.
 
-|=Name              |=Type            |
-|id                 |String           |
-|type               |String           |
-|name               |String           |
-|definition         |String           |
-|metadata           |Section          |
-|data               |DataType[]       |
-|unit               |String           |
-|label              |String           |
-|data_type          |String           |
-|sources            |Source[]         |
+|=Name              |=Type            |=Optional         |
+|id                 |String           |false             |
+|type               |String           |false             |
+|name               |String           |true              |
+|definition         |String           |true              |
+|metadata           |Section          |true              |
+|data               |DataType[]       |true              |
+|unit               |String           |true              |
+|label              |String           |true              |
+|data_type          |String           |false             |
+|sources            |Source[]         |true              |
+|dimensions         |Dimension[]      |true              |
 
 === type (obligatory)
 
@@ -61,7 +62,7 @@ a 1-dimensional array containing the raw data of a file.
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
-=== data (obligatory)
+=== data (optional)
 
 This field stores the data as an n-
 dimensional array. Thus, it can be a simple vector or
@@ -76,11 +77,11 @@ data type of the n-dimensional data array stored in the data field. The followin
 for data types are specified: byte, uint16, uint32 (uint), int16, int32 (int), int64 (long), float, 
 double and string.
 
-=== unit (obligatory)
+=== unit (optional)
 
 A String providing the unit of the stored data. Only SI units are allowed.
 
-=== label (obligatory)
+=== label (optional)
 
 A String defining the label of the axis that represents the data entries when plotting the data.
 
@@ -106,9 +107,10 @@ realizations of Dimension have a label field providing a textual representation 
 == Set
 The //Set// entity describes a list of values or datasets, where the index of the values in the array doesn't represent a (real) dimension. This can be, for example, a histogram of categorial data, a set of signals, or a list of spike-times. A //Set// can have a label for each data index it defines, e.g. the categories of a histogram. A list of spike times would not define any labels (unless you want to give each individual spike a name). Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
 
-|=Name              |=Type            |
-|id                 |String           |
-|labels             |String[]         |
+|=Name              |=Type                     |=Optional         |
+|id                 |String                    |false             |
+|type               |Enum {Sample, Set, Range} |false             |
+|labels             |String[]                  |true              |
 
 === labels (optional)
 
@@ -119,18 +121,19 @@ An array of Strings that name the category.
 Range entity is used to specify an axis that has been sampled at irregular intervals.
 
 
-|=Name              |=Type            |
-|id                 |String           |
-|label              |String           |
-|unit               |String           |
-|tics               |Double[]         |
+|=Name              |=Type                     |=Optional         |
+|id                 |String                    |false             |
+|type               |Enum {Sample, Set, Range} |false             |
+|label              |String                    |true              |
+|unit               |String                    |true              |
+|tics               |Double[]                  |false             |
 
 
-=== label (obligatory)
+=== label (optional)
 
 A String representing the axis label.
 
-=== unit (obligatory)
+=== unit (optional)
 
 A String representing the unit of the data. Only
 SI units should be used.
@@ -148,19 +151,20 @@ contains regularly sampled data. For example the time
 axis of membrane potential recording that is sampled
 with a certain rate.
 
-|=Name              |=Type            |
-|id                 |String           |
-|label              |String           |
-|unit               |String           |
-|sampling_interval  |Double           |
-|offset             |Double           |
+|=Name              |=Type                     |=Optional         |
+|id                 |String                    |false             |
+|type               |Enum {Sample, Set, Range} |false             |
+|label              |String                    |true              |
+|unit               |String                    |true              |
+|sampling_interval  |Double                    |false             |
+|offset             |Double                    |true              |
 
 
-=== label (obligatory)
+=== label (optional)
 
 A String representing the axis label.
 
-=== unit (obligatory)
+=== unit (optional)
 
 A String representing the unit of the data. Only
 SI units should be used.
@@ -183,19 +187,20 @@ a variety of things from events one wants to mark or the
 presentation of a certain stimulus etc. Thus, they have a
 starting position and an extent.
 
-|=Name              |=Type             |
-|id                 |String            |
-|type               |String            |
-|name               |String            |
-|definition         |String            |
-|metadata           |Section           |
-|position           |Double[]          |
-|extent             |Double[]          |
-|units              |String[]          |
-|sources            |Source[]          |
-|block              |Block             | 
-|references         |DataArray[]       |
-|representations    |Representation  []|
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|type               |String            |false             |
+|date               |Date              |false             |
+|name               |String            |true              |
+|definition         |String            |true              |
+|metadata           |Section           |true              |
+|position           |Double[]          |false             |
+|extent             |Double[]          |true              |
+|units              |String[]          |true              |
+|sources            |Source[]          |true              |
+|block              |Block             |false             |
+|references         |DataArray[]       |true              |
+|representations    |Representation  []|true              |
 
 
 === metadata (optional) 
@@ -215,7 +220,7 @@ dimensions in the referenced DataArrays.
 If the Tag defines not only a position but an interval, this  array of double
 values defines the length of this interval. The number of entries along the second dimension must match the number of dimensions in the referenced DataArrays.
 
-=== references (obligatory)
+=== references (optional)
 
 Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
 
@@ -241,18 +246,19 @@ like spike width and height).
 
 DataTag entities are the second type of tags to annotate data. In contrast to the SimpleTag the DataTag is used to annotate at multiple positions and with multiple extends. 
 
-|=Name              |=Type             |
-|id                 |String            |
-|type               |String            |
-|name               |String            |
-|definition         |String            |
-|metadata           |Section           |
-|positions          |DataArray         |
-|extents            |DataArray         |
-|sources            |Source[]          |
-|block              |Block             | 
-|references         |DataArray[]       |
-|representations    |Representation  []|
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|type               |String            |false             |
+|date               |Date              |false             |
+|name               |String            |true              |
+|definition         |String            |true              |
+|metadata           |Section           |true              |
+|positions          |DataArray         |false             |
+|extents            |DataArray         |true              |
+|sources            |Source[]          |true              |
+|block              |Block             |false             |
+|references         |DataArray[]       |true              |
+|representations    |Representation[]  |true              |
 
 
 === metadata (optional) 
@@ -268,7 +274,7 @@ DataArray objects (field //references//). The dimensionality of the positions Da
 
 The DataArray defines the extents of series of but intervals. The dimensionality of the extent must match that of the referenced DataArray and the number of entries in the first dimension must match the positions DataArray.
 
-=== references (obligatory)
+=== references (optional)
 
 Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
 
@@ -288,10 +294,11 @@ Such representations can be more detailed description of the Tag. The descriptiv
 in DataArray entities. Note: there is no name field in the Representation itself. A name is
 provided by the linked DataArray.
 
-|=Name              |=Type                           |
-|id                 |String                          |
-|link_type          |Enum {tagged, untagged, indexed} |
-|data               |DataArray                       |
+|=Name              |=Type                            |=Optional         |
+|id                 |String                           |false             |
+|link_type          |Enum {tagged, untagged, indexed} |false             |
+|data               |DataArray                        |false             |
+|date               |Date                             |false             |
 
 The //link_type// can assume one of the three values defined in the enumeration:
 
@@ -324,12 +331,13 @@ in order to provide compatibility with other formats like NEO or Neuroshare with
 people to use odML.
 
 
-|=Name              |=Type             |
-|id                 |String            |
-|type               |String            |
-|name               |String            |
-|definition         |String            |
-|metadata           |Section           |
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|type               |String            |false             |
+|date               |Date              |false             |
+|name               |String            |true              |
+|definition         |String            |true              |
+|metadata           |Section           |true              |
 
 
 === metadata (optional)
@@ -341,17 +349,18 @@ This field allows linking the Source to arbitrary metadata described in a Sectio
 A Section entity allows linking an Entity to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]]
 
 
-|=Name              |=Type             |
-|id                 |String            |
-|type               |String            |
-|name               |String            |
-|definition         |String            |
-|mapping            |String            |
-|repository         |String            |
-|link               |Section           |
-|parent_section     |Section           |
-|properties         |Property[]        |
-|sections           |Section[]         |
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|type               |String            |false             |
+|date               |Date              |false             |
+|name               |String            |true              |
+|definition         |String            |true              |
+|mapping            |String            |true              |
+|repository         |String            |true              |
+|link               |Section           |true              |
+|parent_section     |Section           |true              |
+|properties         |Property[]        |true              |
+|sections           |Section[]         |true              |
 
 
 === parent_section (optional)
@@ -365,12 +374,14 @@ other. It is a requirement, that every data object has to be associated with one
 way a block can be seen as something that represents a dataset or the combined results of an
 experiment.
 
-|=Name              |=Type             |
-|id                 |String            |
-|type               |String            |
-|name               |String            |
-|date               |Date              |
-|metadata           |Section           |
-|sources            |Source[]          |
-|data_arrays        |DataArray[]       |
-|tags               |Tag[]             |
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|type               |String            |false             |
+|date               |Date              |false             |
+|name               |String            |false             |
+|definition         |String            |true              |
+|metadata           |Section           |true              |
+|sources            |Source[]          |true              |
+|data_arrays        |DataArray[]       |true              |
+|simple_tags        |Tag[]             |true              |
+|data_tags          |Tag[]             |true              |
