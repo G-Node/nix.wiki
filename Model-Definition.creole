@@ -378,7 +378,7 @@ experiment.
 |id                 |String            |false             |
 |type               |String            |false             |
 |date               |Date              |false             |
-|name               |String            |false             |
+|name               |String            |true              |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
 |sources            |Source[]          |true              |
