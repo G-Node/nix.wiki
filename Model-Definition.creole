@@ -37,18 +37,20 @@ The core of the data model is the so called DataArray. Its main purpose is to st
 raw data inside an n-dimensional array. Furthermore the DataArray (see Table) provides means
 to describe the physical nature of the stored data.
 
-|=Name              |=Type            |=Optional         |
-|id                 |String           |false             |
-|type               |String           |false             |
-|name               |String           |true              |
-|definition         |String           |true              |
-|metadata           |Section          |true              |
-|data               |DataType[]       |true              |
-|unit               |String           |true              |
-|label              |String           |true              |
-|data_type          |String           |false             |
-|sources            |Source[]         |true              |
-|dimensions         |Dimension[]      |false             |
+|=Name                |=Type            |=Optional         |
+|id                   |String           |false             |
+|type                 |String           |false             |
+|name                 |String           |true              |
+|definition           |String           |true              |
+|metadata             |Section          |true              |
+|data                 |DataType[]       |true              |
+|unit                 |String           |true              |
+|label                |String           |true              |
+|data_type            |String           |false             |
+|sources              |Source[]         |true              |
+|dimensions           |Dimension[]      |false             |
+|polynom_coefficients |double[]         |true              |
+|expansion_origin     |double           |true              |
 
 === type (obligatory)
 
