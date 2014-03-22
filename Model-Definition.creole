@@ -48,7 +48,7 @@ to describe the physical nature of the stored data.
 |label                |String           |true              |
 |data_type            |String           |false             |
 |sources              |Source[]         |true              |
-|dimensions           |Dimension[]      |false             |
+|dimensions           |Dimension[]      |true              |
 |polynom_coefficients |double[]         |true              |
 |expansion_origin     |double           |true              |
 
