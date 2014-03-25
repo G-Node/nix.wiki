@@ -196,12 +196,12 @@ starting position and an extent.
 |name               |String            |true              |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
-|position           |Double[]          |false             |
+|position           |Double[]          |true              |
 |extent             |Double[]          |true              |
 |units              |String[]          |true              |
 |sources            |Source[]          |true              |
 |block              |Block             |false             |
-|references         |DataArray[]       |true              |
+|references         |DataArray[]       |false             |
 |representations    |Representation  []|true              |
 
 
@@ -209,7 +209,7 @@ starting position and an extent.
 
 This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
 
-=== position (obligatory)
+=== position (optional)
 
 An array of double values pointing to a position in all associated
 DataArray objects defined by the field //references//. In
@@ -222,7 +222,7 @@ dimensions in the referenced DataArrays.
 If the Tag defines not only a position but an interval, this  array of double
 values defines the length of this interval. The number of entries along the second dimension must match the number of dimensions in the referenced DataArrays.
 
-=== references (optional)
+=== references (obligatory)
 
 Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
 
