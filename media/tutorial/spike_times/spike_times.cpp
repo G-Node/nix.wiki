@@ -1,9 +1,11 @@
+//g++ -o spike_times spike_times.cpp -I/usr/local/include -L/usr/local/lib -lnix -std=c++11
 #include <iostream>
 #include <nix.hpp>
 #include <time.h>
 #include <stdlib.h>
 #include <sstream>
 #include <ctime>
+#include "LifModel.hpp"
 
 using namespace nix;
 using namespace std;
@@ -18,21 +20,13 @@ File create_file(const std::string &file_name){
 }
 
 /**
-   Return a number of spike_times which are, in this case, just random 
-   times of a neuron firing with 100Hz :-)
  */
-std::vector<double> create_spike_times(int count){
-  double sampling_interval = 0.001;
-  std::vector<double> times;
-  srand (time(NULL));
-  times.push_back(double(rand() % 10)*sampling_interval);
-  if(count <= 1){
-    return times;
-  }
-  for(int i = 1; i < count; i++){
-    times.push_back(times[i] + double(rand() % 10)*sampling_interval);
-  } 
-  return times;
+std::vector<double> create_spike_times(int steps){
+  LifModel model;
+  std::vector<double> voltage;
+  std::vector<double> spikeTimes;
+  model.next(voltage, spikeTimes, steps, 0.0);
+  return spikeTimes;
 }
 
 /**
@@ -45,7 +39,7 @@ DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
   DataTag spike_times;
   DataArray times_array;
   SetDimension dim;  
-
+  
   times_array = block.createDataArray("times", "event_array");
   times_array.label(label);
   times_array.unit(unit);
@@ -77,6 +71,7 @@ int main(int args, char **argv)
 
   tend = time(0); 
   cerr << "NIX tutorial: spike times!" << endl;
-  cerr << "I just stored " << count << " spike times." << endl;
+  cerr << "I just simulated  " << count << " time steps in a LIF model." << endl;
+  cerr << "Stored " << spike_times.size() << " spike times in one DataArray." << endl;
   cerr << "It took me " << difftime(tend, tstart) <<" second(s)." << endl;
 }
