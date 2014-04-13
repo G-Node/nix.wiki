@@ -21,6 +21,30 @@
 using namespace nix;
 using namespace std;
 
+void write_usage(){
+  cerr << endl;
+  cerr << "Example program showing how to store spike times in the nix data model." << endl;
+  cerr << "The program simulates 10s of neuronal activity and writes the spike times to spike_times_example.h5" << endl;
+  cerr << endl;
+  cerr << "usage: SpikeTimes [-o] " << endl;
+  cerr << "\t -o: writes the stored data as ascii to cout." << endl;
+  cerr << "\nExample:" << endl;
+  cerr << "\t./SpikeTimes -o > data.dat to run the program and put the stored data in data.dat" << endl;
+  cerr << endl;
+  exit(0);
+}
+
+
+void read_args(int args, char **argv, bool &with_output){
+  string arg(argv[1]);
+  with_output = (arg == "-o");
+  if (with_output){
+    return;
+  }
+  else{
+    write_usage();
+  }
+}
 
 /**
    Simply creates an hdf5 with the specified name. Overwrites any old content! 
@@ -67,25 +91,57 @@ DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
   return spike_times;
 }
 
+/**
+   dumps data to cout
+ */
+void write_output(const DataTag &tag){
+  DataArray array = tag.positions();
+  vector<double> data;
+  array.getData(data);
+  bool has_data = array.hasData();
+  boost::optional<string> values_unit = array.unit();
+  boost::optional<string> values_label = array.label();
+
+  cerr << endl;
+  cerr << "Dumping stored data to cout! " << endl;
+  cerr << "\tGot data tag: " << tag << endl;
+  cerr << "\tSpike times are stored in a DataArray with id: " << array.id();
+  cerr << "\tThis contains " << data.size() << " data points, i.e. spike times" << endl;
+  cerr << endl;
+
+  cout << "#" << (values_label? *values_label:"") << " [" << (values_unit? *values_unit:"") << "]" << endl;
+  for (size_t i = 0; i < data.size(); i ++){
+    cout << data[i] << endl;
+  }
+}
 
 int main(int args, char **argv)
 { 
   time_t tstart, tend;
   int count = 100000;
-  if(args == 2){
-    stringstream ( argv[1] ) >> count;
-  }
+  double stepsize = 0.0005;
+  bool with_output = false;
+  
+  if(args > 1){
+    read_args(args, argv, with_output);
+  } 
+  
   tstart = time(0);
-
   std::string file_name = "spike_times_example.h5";
   File file = create_file(file_name);
   Block block = file.createBlock("Recording", "recording");
   std::vector<double> spike_times = create_spike_times(count);
   DataTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
-
   tend = time(0); 
+
   cerr << "NIX tutorial: spike times!" << endl;
   cerr << "I just simulated  " << count << " time steps in a LIF model." << endl;
   cerr << "Stored " << spike_times.size() << " spike times in one DataArray." << endl;
   cerr << "It took me " << difftime(tend, tstart) <<" second(s)." << endl;
+
+  if (with_output){
+    write_output(times_tag);
+  }
+  cerr << "... done!" << endl;
+  return 0;
 }
