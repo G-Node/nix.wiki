@@ -51,7 +51,7 @@ void read_args(int args, char **argv, bool &with_output){
 /**
    Creates an hdf5 file with the specified name. Overwrites any old content! 
 */
-File create_file(const std::string &file_name){
+File create_file(const string &file_name){
     File file = nix::File::open(file_name, nix::FileMode::Overwrite);
     return file;
 }
@@ -59,7 +59,7 @@ File create_file(const std::string &file_name){
 /**
    Do the simulation and return the membrane voltage and the spike times in the vectors.
  */
-void create_analog_signal_and_spikes(int steps, double stepsize, std::vector<double> &voltage, std::vector<double> &spike_times){
+void create_analog_signal_and_spikes(int steps, double stepsize, vector<double> &voltage, vector<double> &spike_times){
     LifModel model;
     model.stepsize(stepsize);
     model.next(voltage, spike_times, steps, 0.0);
@@ -72,9 +72,9 @@ void create_analog_signal_and_spikes(int steps, double stepsize, std::vector<dou
    analog signal, say the recorded membrane potential.
    See analog_signal_spikes.cpp example.
 */
-DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
-			      const std::string &name, const std::string &label, 
-			      const std::string &unit){
+DataTag create_1d_spike_times(Block &block, const vector<double> &times,
+			      const string &name, const string &label, 
+			      const string &unit){
     DataTag spike_times;
     DataArray times_array;
     SetDimension dim;  
@@ -85,7 +85,7 @@ DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
     times_array.setData(times);
 
     dim = times_array.appendSetDimension();
-    dim.labels(std::vector<std::string>{"trial 1"});
+    dim.labels(vector<string>{"trial 1"});
   
     spike_times = block.createDataTag(name, "spike_times", times_array);
   
@@ -95,10 +95,10 @@ DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
 /**
    Helper function that creates a dataArray that contains the passed signal.
  */
-DataArray create_1d_analog_signal(Block &block, const std::vector<double> &signal,
-				  const std::string &name, const std::string &value_label, 
-				  const std::string &value_unit, const std::string &dim_label, 
-				  const std::string &dim_unit, const double sampling_interval){
+DataArray create_1d_analog_signal(Block &block, const vector<double> &signal,
+				  const string &name, const string &value_label, 
+				  const string &value_unit, const string &dim_label, 
+				  const string &dim_unit, const double sampling_interval){
     DataArray signal_array;
     SampledDimension dim;  
   
@@ -136,7 +136,7 @@ void write_output(DataTag &tag){
 	cout << spike_data[i] << endl;
     }
 
-    std::vector<DataArray> arrays = tag.references();
+    vector<DataArray> arrays = tag.references();
     DataArray array = arrays[0]; 
     vector<double> data;
     array.getData(data);
@@ -178,11 +178,11 @@ int main(int args, char **argv)
     if(args > 1){
 	read_args(args, argv, with_output);
     } 
-    std::vector<double> voltage;
-    std::vector<double> spike_times;
+    vector<double> voltage;
+    vector<double> spike_times;
    
     tstart = time(0);
-    std::string file_name = "analog_signal_example.h5";
+    string file_name = "analog_signal.h5";
     File file = create_file(file_name);
     Block block = file.createBlock("Recording", "recording");
     create_analog_signal_and_spikes(count, stepsize, voltage, spike_times);

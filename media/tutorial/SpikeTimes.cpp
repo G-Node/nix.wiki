@@ -8,7 +8,7 @@
 //
 // Author: Jan Grewe <jan.grewe@g-node.org>
 //
-//g++ -o spike_times SpikeTimes.cpp, LifModel.cpp -I/usr/local/include -L/usr/local/lib -lnix -std=c++11
+//g++ -o SpikeTimes SpikeTimes.cpp, LifModel.cpp -I/usr/local/include -L/usr/local/lib -lnix -std=c++11
 
 #include <iostream>
 #include <nix.hpp>
@@ -24,7 +24,7 @@ using namespace std;
 void write_usage(){
   cerr << endl;
   cerr << "Example program showing how to store spike times in the nix data model." << endl;
-  cerr << "The program simulates 10s of neuronal activity and writes the spike times to spike_times_example.h5" << endl;
+  cerr << "The program simulates 10s of neuronal activity and writes the spike times to spike_times.h5" << endl;
   cerr << endl;
   cerr << "usage: SpikeTimes [-o] " << endl;
   cerr << "\t -o: writes the stored data as ascii to cout." << endl;
@@ -33,7 +33,6 @@ void write_usage(){
   cerr << endl;
   exit(0);
 }
-
 
 void read_args(int args, char **argv, bool &with_output){
   string arg(argv[1]);
@@ -47,19 +46,20 @@ void read_args(int args, char **argv, bool &with_output){
 }
 
 /**
-   Simply creates an hdf5 with the specified name. Overwrites any old content! 
+   Creates an hdf5 with the specified name. Overwrites any old content! 
  */
-File create_file(const std::string &file_name){
+File create_file(const string &file_name){
   File file = nix::File::open(file_name, nix::FileMode::Overwrite);
   return file;
 }
 
 /**
+   Does the simulation and return the spike times.
  */
-std::vector<double> create_spike_times(int steps){
+vector<double> create_spike_times(int steps){
   LifModel model;
-  std::vector<double> voltage;
-  std::vector<double> spikeTimes;
+  vector<double> voltage;
+  vector<double> spikeTimes;
   model.next(voltage, spikeTimes, steps, 0.0);
   return spikeTimes;
 }
@@ -71,9 +71,9 @@ std::vector<double> create_spike_times(int steps){
    analog signal, say the recorded membrane potential.
    See analog_signal_spikes.cpp example.
  */
-DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
-				const std::string &name, const std::string &label, 
-				const std::string &unit){
+DataTag create_1d_spike_times(Block &block, const vector<double> &times,
+				const string &name, const string &label, 
+				const string &unit){
   DataTag spike_times;
   DataArray times_array;
   SetDimension dim;  
@@ -84,7 +84,7 @@ DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
   times_array.setData(times);
 
   dim = times_array.appendSetDimension();
-  dim.labels(std::vector<std::string>{"trial 1"});
+  dim.labels(vector<string>{"trial 1"});
   
   spike_times = block.createDataTag(name, "spike_times", times_array);
   
@@ -109,6 +109,7 @@ void write_output(const DataTag &tag){
   cerr << "\tThis contains " << data.size() << " data points, i.e. spike times" << endl;
   cerr << endl;
 
+  cout << "#" << tag.type() << endl;
   cout << "#" << (values_label? *values_label:"") << " [" << (values_unit? *values_unit:"") << "]" << endl;
   for (size_t i = 0; i < data.size(); i ++){
     cout << data[i] << endl;
@@ -127,10 +128,10 @@ int main(int args, char **argv)
   } 
   
   tstart = time(0);
-  std::string file_name = "spike_times_example.h5";
+  string file_name = "spike_times.h5";
   File file = create_file(file_name);
   Block block = file.createBlock("Recording", "recording");
-  std::vector<double> spike_times = create_spike_times(count);
+  vector<double> spike_times = create_spike_times(count);
   DataTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
   tend = time(0); 
 

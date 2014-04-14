@@ -25,8 +25,8 @@ using namespace std;
 
 void write_usage(){
   cerr << endl;
-  cerr << "Example program showing how to store an analog signal in nix data model." << endl;
-  cerr << "The program writes 10s of simulated neuronal activity to analog_signal_example.h5 file." << endl;
+  cerr << "Example program showing how to store an analog signal in the nix data model." << endl;
+  cerr << "The program writes 10s of simulated neuronal activity to analog_signal.h5 file." << endl;
   cerr << endl;
   cerr << "usage: AnalogSignal [-o] " << endl;
   cerr << "\t -o: writes the stored data as ascii to cout." << endl;
@@ -35,7 +35,6 @@ void write_usage(){
   cerr << endl;
   exit(0);
 }
-
 
 void read_args(int args, char **argv, bool &with_output){
   string arg(argv[1]);
@@ -51,29 +50,30 @@ void read_args(int args, char **argv, bool &with_output){
 /**
    Creates an hdf5 file with the specified name. Overwrites any old content! 
  */
-File create_file(const std::string &file_name){
+File create_file(const string &file_name){
   File file = nix::File::open(file_name, nix::FileMode::Overwrite);
   return file;
 }
 
 /**
+   Does the simulation and returns the membrane voltage.
  */
-std::vector<double> create_analog_signal(int steps, double stepsize){
+vector<double> create_analog_signal(int steps, double stepsize){
   LifModel model;
   model.stepsize(stepsize);
-  std::vector<double> voltage;
-  std::vector<double> spikeTimes;
+  vector<double> voltage;
+  vector<double> spikeTimes;
   model.next(voltage, spikeTimes, steps, 0.0);
   return voltage;
 }
 
 /**
-   
+   Helper function that creates a DataArray with appropriate dimension description.
  */
-DataArray create_1d_analog_signal(Block &block, const std::vector<double> &signal,
-				  const std::string &name, const std::string &value_label, 
-				  const std::string &value_unit, const std::string &dim_label, 
-				  const std::string &dim_unit, const double sampling_interval){
+DataArray create_1d_analog_signal(Block &block, const vector<double> &signal,
+				  const string &name, const string &value_label, 
+				  const string &value_unit, const string &dim_label, 
+				  const string &dim_unit, const double sampling_interval){
   DataArray signal_array;
   SampledDimension dim;  
   
@@ -132,10 +132,10 @@ int main(int args, char **argv)
   } 
     
   tstart = time(0);
-  std::string file_name = "analog_signal_example.h5";
+  string file_name = "analog_signal.h5";
   File file = create_file(file_name);
   Block block = file.createBlock("Recording", "recording");
-  std::vector<double> voltage  = create_analog_signal(count, stepsize);
+  vector<double> voltage  = create_analog_signal(count, stepsize);
   DataArray signal_array = create_1d_analog_signal(block, voltage, "membrane voltage", "voltage", "V", "time", "s", stepsize);
   tend = time(0); 
 
