@@ -25,13 +25,13 @@ using namespace std;
 
 void write_usage(){
     cerr << endl;
-    cerr << "Example program showing how to store an analog signal plus event in this signal in nix data model." << endl;
-    cerr << "The program writes 10s of simulated neuronal activity (membrane potential plus spikes) to analog_signal_spikes_example.h5 file." << endl;
+    cerr << "Example program showing how to store an analog signal + events in this signal in the nix data model." << endl;
+    cerr << "The program writes 10s of simulated neuronal activity (membrane potential plus spikes) to analog_signal_spikes.h5 file." << endl;
     cerr << endl;
     cerr << "usage: AnalogSignalSpikes [-o] " << endl;
     cerr << "\t -o: writes the stored data as ascii to cout." << endl;
     cerr << "\nExample:" << endl;
-    cerr << "\t./AnalogSignalSpikes -o > data.dat to run the program and put the stored data in data.dat (analog signal comes first then two empty lines followed by the spike times)" << endl;
+    cerr << "\t./AnalogSignalSpikes -o > data.dat to run the program and put the stored data in data.dat" << endl;
     cerr << endl;
     exit(0);
 }
@@ -57,6 +57,7 @@ File create_file(const std::string &file_name){
 }
 
 /**
+   Do the simulation and return the membrane voltage and the spike times in the vectors.
  */
 void create_analog_signal_and_spikes(int steps, double stepsize, std::vector<double> &voltage, std::vector<double> &spike_times){
     LifModel model;
@@ -91,9 +92,8 @@ DataTag create_1d_spike_times(Block &block, const std::vector<double> &times,
     return spike_times;
 }
 
-
 /**
-   
+   Helper function that creates a dataArray that contains the passed signal.
  */
 DataArray create_1d_analog_signal(Block &block, const std::vector<double> &signal,
 				  const std::string &name, const std::string &value_label, 
@@ -129,7 +129,8 @@ void write_output(DataTag &tag){
     cerr << "\tSpike times are stored in a DataArray with id: " << times.id();
     cerr << "\tThis contains " << spike_data.size() << " data points, i.e. spike times" << endl;
     cerr << endl;
-
+    
+    cout << "#" << tag.type() << endl;
     cout << "#" << (values_label? *values_label:"") << " [" << (values_unit? *values_unit:"") << "]" << endl;
     for (size_t i = 0; i < spike_data.size(); i ++){
 	cout << spike_data[i] << endl;
@@ -159,6 +160,7 @@ void write_output(DataTag &tag){
     cerr << "\tDimension unit: " <<  (dim_unit ? *dim_unit : "none") << endl;
 
     cout << endl << endl;
+    cout << "#" << array.type() << endl;
     cout << "#" << (dim_label ? *dim_label:"") << " " << (dim_unit? *dim_unit:"") << "\t " << (values_label? *values_label:"") << " " << (values_unit? *values_unit:"") << endl;
     for (size_t i = 0; i < data.size(); i ++){
 	cout << (i * sampling_interval) << "\t" << data[i] << endl;
