@@ -1,14 +1,39 @@
 == Overview
 
-The design principle of the data model used by Pandora, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is furthermore able to represent also other kinds of data used in the field e.g. image data or image stacks.
+The design principle of the data model used by //NIX//, was to create a
+rather minimalistic, generic, yet expressive model, that is able to
+represent data stored in other widely used formats or models like
+Neuroshare or NEO without any loss of information. Due to its generic
+approach, the data model is furthermore able to represent also other
+kinds of data used in the field e.g. image data or image stacks.
 
-Since Pandora was also designed to annotate data with metadata the model includes the odML model for metadata for thid purpose. odML was published by Jan Grewe et al. (2011).
+Since //NIX// was also designed to annotate data with metadata the
+model includes the odML model for metadata for thid purpose. odML was
+published by Jan Grewe et al. (2011).
 
-Neither the model for data nor the model for metadata (odML) are domain specific to electrophysiology, but both models can be linked to predefined or custom terminologies which enables the user to give elements of the models a domain specific, semantic context.
+Neither the model for data nor the model for metadata (odML) are
+domain specific to electrophysiology, but both models can be linked to
+predefined or custom terminologies which enables the user to give
+elements of the models a domain specific, semantic context.
 
 == Model for Data
 
-The //Pandora// model for data consists of four main elements: //Block//, //DataArray//, //Tag// and //Source//. A //Block// entity acts as a node that contains all other entities of the model, it can be considered as something like a collection of data or a dataset. A //DataArray// is a multidimensional array of data that provides some additional information about the data it contains, such as data type number of dimensions unit etc. Further more a //DataArray// entity has a of dimension descriptor for each dimension, that provides information like sampling interval, unit or label. In brief: the //DataArray// already provides enough information to interpret its content and e.g. generate a plot. The //Tag// entity is mainly used to define regions of interests or certain points inside one or many //DataArray// entities. Therefore a //Tag// can be represent all kinds of different elements, for example an event, a spike train, an epoch or a segment. //Source// entities can define the provenance of a //Tag// or //DataArray//.
+The //NIX// model for data consists of five main elements: //Block//,
+//DataArray//, //SimpleTag//, //DataTag//, and //Source//. A //Block//
+entity acts as a node that contains all other entities of the data
+model, it can be considered as something like a collection of data or
+a dataset. A //DataArray// is a multidimensional array of data that
+provides some additional information about the data it contains, such
+as data type number of dimensions unit etc. Furthermore a
+//DataArray// entity has a of dimension descriptor for each dimension,
+that provides information like sampling interval, unit or label. In
+brief: the //DataArray// already provides enough information to
+interpret its content and e.g. generate a plot. The //DataTag//,
+//SimpleTag// entities is mainly used to define regions of interests
+or certain points inside one or many //DataArray// entities. Therefore
+a //Tags// can be represent all kinds of different elements, for
+example an event, a spike train, an epoch or a segment. //Source//
+entities can define the provenance of a //Tag// or //DataArray//.
 
 You can navigate to a [[more detailed model description|Model Definition]]:
 * [[General Description|Model Definition#General Description]]
@@ -23,7 +48,9 @@ You can navigate to a [[more detailed model description|Model Definition]]:
 * [[Source|Model Definition#source]]
 * [[Block|Model Definition#block]]
 
-Depicted in the following image is a simplified version of the data model, that demonstrates how those basic entity types can describe a dataset containing an annotated analogsignal.
+Depicted in the following image is a simplified version of the data
+model, that demonstrates how those basic entity types can describe a
+dataset containing an annotated analogsignal.
 
 {{media/pandora_example_signal.png}}
 
@@ -32,8 +59,8 @@ Depicted in the following image is a simplified version of the data model, that 
 
 == Metadata Model
 
-Metadata are an important an integral part of the data and, in our opinion, it is essential to
-support linking between data and metadata.
+Metadata are an important an integral part of the data and, in our
+opinion, it is essential to support linking between data and metadata.
 
 The model for storing metadata is largely equivalent to the [[odML|http://www.frontiersin.org/Neuroinformatics/10.3389/fninf.2011.00016]] (open metadata Markup Laguage) model. In brief: the model consists of so called Properties that contain Values much like a key-value pair (plus some additional fields). These Properties can be grouped into Sections which themselves can be nested to built a tree-structure. Sections are defined by a name and a type (e.g. a stimulus-type section will contain information that is related to a stimulus). The RootSection of the tree contains some document information like author and version but cannot carry own properties. The basic feature of the odML approach is that it defines the model but not the items that are described or the terms that are used in this. On the other hand where standardization is required each Section can be based on an [[odML-terminology|http://www.g-node.org/projects/odml/terminologies]] that standardizes without restricting to the terms defined within the terminology.
 

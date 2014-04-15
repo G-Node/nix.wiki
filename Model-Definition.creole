@@ -21,7 +21,7 @@ The type of a data object defines the its actual nature. This allows us to
 introduce domain specificity into a general model. We will discuss this below 
 [[see Examples|Model-Definition#examples]].
 
-=== name (optional)
+=== name (obligatory)
 
 A user provided human-readable specifier for the entity. The name, if
 present, is not obliged to be unique. However, in order to avoid confusion it is strongly recommended.
@@ -40,7 +40,7 @@ to describe the physical nature of the stored data.
 |=Name                |=Type            |=Optional         |
 |id                   |String           |false             |
 |type                 |String           |false             |
-|name                 |String           |true              |
+|name                 |String           |false             |
 |definition           |String           |true              |
 |metadata             |Section          |true              |
 |data                 |DataType[]       |true              |
@@ -193,7 +193,7 @@ starting position and an extent.
 |id                 |String            |false             |
 |type               |String            |false             |
 |date               |Date              |false             |
-|name               |String            |true              |
+|name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
 |position           |Double[]          |true              |
@@ -252,7 +252,7 @@ DataTag entities are the second type of tags to annotate data. In contrast to th
 |id                 |String            |false             |
 |type               |String            |false             |
 |date               |Date              |false             |
-|name               |String            |true              |
+|name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
 |positions          |DataArray         |false             |
@@ -337,7 +337,7 @@ people to use odML.
 |id                 |String            |false             |
 |type               |String            |false             |
 |date               |Date              |false             |
-|name               |String            |true              |
+|name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
 
@@ -355,7 +355,7 @@ A Section entity allows linking an Entity to arbitrary metadata described in a S
 |id                 |String            |false             |
 |type               |String            |false             |
 |date               |Date              |false             |
-|name               |String            |true              |
+|name               |String            |false             |
 |definition         |String            |true              |
 |mapping            |String            |true              |
 |repository         |String            |true              |
@@ -380,7 +380,7 @@ experiment.
 |id                 |String            |false             |
 |type               |String            |false             |
 |date               |Date              |false             |
-|name               |String            |true              |
+|name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
 |sources            |Source[]          |true              |
