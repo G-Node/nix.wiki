@@ -30,6 +30,8 @@ Due to its generic character of the //NIX// data model, there is not one single 
 
 As a reference implementation for the file format we developed a C++ library.
 
+The API documentation can be found [[here|http://g-node.github.io/pandora]].
+
 == Contribute to the Project
 
 The //NIX// project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. Therefore we encourage everyone to join the project, share ideas or to pass criticism on the project.
