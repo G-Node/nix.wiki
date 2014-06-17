@@ -1,10 +1,10 @@
 == Development Status
 
-So far, the //NIX// project (previously called //Pandora//) is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
+So far, the //NIX// project is now in an early Alpha stage and should not be seen as a final product. However, the data model as well as the HDF schama and the C++ api are feature complete and have been quite stable over the last few months ([[more|Development Status]]).
 
 == About NIX
 
-The //NIX// project started in the context of the Electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such, the Task Force aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
+The //NIX// project (previously called //Pandora//) started in the context of the Electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such, the Task Force aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
 
 //NIX// is one approach to this problem: it uses highly generic models for data as well as for metadata and defines standard schemata for HDF5 files representing these models. Last but not least //Pandora// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
 
