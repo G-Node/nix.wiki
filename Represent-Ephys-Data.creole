@@ -1,6 +1,6 @@
 === Overview
 
-Due to its generic character of the //Pandora// data model, there are little restrictions on the way how certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains are represented. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model.
+Due to its generic character of the //NIX// data model, there are little restrictions on the way how certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains are represented. We therefore provide some guidelines that describe how to represent electrophysiological data using the //Pandora// model.
 Pleas note that the definitions made in these examples are not built of concrete.
 
 ==== Storing Signal Data
