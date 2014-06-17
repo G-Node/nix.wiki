@@ -1,6 +1,6 @@
 == Development Status
 
-So far, the //NIX// project is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
+So far, the //NIX// project (previously called //Pandora//) is still under heavy development and should not be seen as a final product. However, the models as well as the HDF5 schema definition are already quite advanced and can be considered more or less stable. ([[more|Development Status]])
 
 == About NIX
 
