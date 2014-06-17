@@ -167,7 +167,7 @@ The structure of a //Simple Tag// in a HDF5 file is defined as depicted below:
     dataset:position = double[]
     dataset:extent = double[]
     dataset:references = string[]       
-    group:representations   
+    group:features   
 }}}
 
 ==== Data Tag
@@ -184,15 +184,15 @@ The structure of a //Data Tag// in a HDF5 file is defined as depicted below:
     dataset:positions = string     //references a Data_Array
     dataset:extents = string       //references a Data_Array
     dataset:references = string[]  //references Data_Arrays    
-    group:representations
+    group:features
 }}}
 
-=== Representation
+=== Feature
 
-The definition of //Representation// entities is strictly restricted to the group 'representations' of parent //Tag// entities. The schema below describes the structure:
+The definition of //Feature// entities is strictly restricted to the group 'features' of parent //Tag// entities. The schema below describes the structure:
 
 {{{
-  group:<representation_id>
+  group:<feature_id>
     attribute:link_type = enum{tagged, untagged, indexed}
     attribute:data = string
 }}}
@@ -213,7 +213,7 @@ Entities of the type //Source// can only be defined inside the group 'sources' o
 
 == Metadata model
 
-Representation of the metadata model (odML) in HDF5. Metadata objects can only be located in the //Metadata// group that is a direct child of the root node. Sections are stored in a flat way, there is no hierarchy in the sections. Properties and Values, on the other hand, are stored as children of their parent sections, respectively their parent Properties.
+Feature of the metadata model (odML) in HDF5. Metadata objects can only be located in the //Metadata// group that is a direct child of the root node. Sections are stored in a flat way, there is no hierarchy in the sections. Properties and Values, on the other hand, are stored as children of their parent sections, respectively their parent Properties.
 
 
 === Section
@@ -345,8 +345,8 @@ The following listing gives an example how the file structure would look like an
             dataset:units = ['s']
             dataset:extent = [0.0]
             dataset:references = ['data_array_id01']       
-            group:representations
-              group:representation_id01
+            group:features
+              group:feature_id01
                 attribute:link_type = 'untagged'
                 attribute:data = data_array_id02
 

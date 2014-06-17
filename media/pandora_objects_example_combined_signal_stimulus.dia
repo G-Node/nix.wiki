@@ -2573,7 +2573,7 @@
         <dia:real val="4"/>
       </dia:attribute>
       <dia:attribute name="name">
-        <dia:string>#Representation#</dia:string>
+        <dia:string>#Feature#</dia:string>
       </dia:attribute>
       <dia:attribute name="stereotype">
         <dia:string>##</dia:string>

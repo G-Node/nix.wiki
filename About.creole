@@ -35,7 +35,7 @@ In this section we want to provide a short overview over a few existing ﬁle fo
 
 [[CARMEN NDF|http://www.carmen.org.uk/standards/CarmenDataSpecs.pdf]]
 
-* Matlab based format which requires knowledge about Matlab internal representations of e.g. cell arrays.
+* Matlab based format which requires knowledge about Matlab internal features of e.g. cell arrays.
 * Basic support for certain kinds of metadata.
 * Matlab is widespread which may increase the acceptability.
 

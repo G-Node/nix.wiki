@@ -102,7 +102,7 @@ dimension.
 
 The Dimension entities are used to define what the dimensions of the data represent. There are
 four different Dimension subtypes which will be described in the following paragraphs. All
-realizations of Dimension have a label field providing a textual representation for the axis (e.g.
+realizations of Dimension have a label field providing a textual feature for the axis (e.g.
 ’time relative to stimulus onset’ for the dimension representing time in the data).
 
 
@@ -202,7 +202,7 @@ starting position and an extent.
 |sources            |Source[]          |true              |
 |block              |Block             |false             |
 |references         |DataArray[]       |false             |
-|representations    |Representation  []|true              |
+|features    |Feature  []|true              |
 
 
 === metadata (optional) 
@@ -236,12 +236,12 @@ the units defined in a Tag can be mapped to the units of the referenced DataArra
 to milliseconds). If a unit for one or more dimensions of the DataArray is unset or has the value
 ’none’ the corresponding entries for position or extent are interpreted directly as array indices.
 
-=== representations (optional)
+=== features (optional)
 
-Array of Representation entities. Each SimpleTag itself
+Array of Feature entities. Each SimpleTag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
 have a defined position, but also a waveform. This kind of data that is associated with a Tag can
-be defined by another DataArray referenced in the field representations. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
+be defined by another DataArray referenced in the field features. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
 like spike width and height).
 
 == DataTag
@@ -260,7 +260,7 @@ DataTag entities are the second type of tags to annotate data. In contrast to th
 |sources            |Source[]          |true              |
 |block              |Block             |false             |
 |references         |DataArray[]       |true              |
-|representations    |Representation[]  |true              |
+|features    |Feature[]  |true              |
 
 
 === metadata (optional) 
@@ -280,20 +280,20 @@ The DataArray defines the extents of series of but intervals. The dimensionality
 
 Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
 
-=== representations (optional)
+=== features (optional)
 
-Array of Representation entities. Each DataTag itself
+Array of Feature entities. Each DataTag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
 have a defined position, but also a waveform. This kind of data that is associated with a Tag can
-be defined by another DataArray referenced in the field representations. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
+be defined by another DataArray referenced in the field features. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
 like spike width and height).
 
 
-== Representation
+== Feature
 
-Representation objects are used to attach further data to Tags than just references into the raw data.
-Such representations can be more detailed description of the Tag. The descriptive data is stored
-in DataArray entities. Note: there is no name field in the Representation itself. A name is
+Feature objects are used to attach further data to Tags than just references into the raw data.
+Such features can be more detailed description of the Tag. The descriptive data is stored
+in DataArray entities. Note: there is no name field in the Feature itself. A name is
 provided by the linked DataArray.
 
 |=Name              |=Type                            |=Optional         |
@@ -304,25 +304,25 @@ provided by the linked DataArray.
 
 The //link_type// can assume one of the three values defined in the enumeration:
 
-**tagged** indicates that position and extend of the Tag entity are also applied to the data used as a representation.
+**tagged** indicates that position and extend of the Tag entity are also applied to the data used as a feature.
 
-**untagged** indicates that the complete data references in this Representation is to taken into account.
+**untagged** indicates that the complete data references in this Feature is to taken into account.
 
-**indexed** indicates that the representation has to be accessed according to the index of the respective position entry.
+**indexed** indicates that the feature has to be accessed according to the index of the respective position entry.
 
 
 === data (obligatory)
 
 This field links to the DataArray which contains
-the representation data.
+the feature data.
 
 === tink_type (obligatory)
 
 The link type assumes one of the following
 values:
-  - tagged indicates that position and extend of the Tag entity are also applied to the data used as a representation.
-  - untagged indicates that the complete data references in this Representation is to taken into account.
-  - indexed indicates that the representation has to be accessed according to the index of the respective position entry.
+  - tagged indicates that position and extend of the Tag entity are also applied to the data used as a feature.
+  - untagged indicates that the complete data references in this Feature is to taken into account.
+  - indexed indicates that the feature has to be accessed according to the index of the respective position entry.
 
 
 == Source

@@ -1191,13 +1191,13 @@
             <dia:string>#representations#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>#Representation[]#</dia:string>
+            <dia:string>#Feature[]#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
           </dia:attribute>
           <dia:attribute name="comment">
-            <dia:string>#Representations for each position or section defined by the tag#</dia:string>
+            <dia:string>#Features for each position or section defined by the tag#</dia:string>
           </dia:attribute>
           <dia:attribute name="visibility">
             <dia:enum val="0"/>
@@ -1601,13 +1601,13 @@
             <dia:string>#representations#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>#Representation[]#</dia:string>
+            <dia:string>#Feature[]#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
           </dia:attribute>
           <dia:attribute name="comment">
-            <dia:string>#Representations for each position or section defined by the tag#</dia:string>
+            <dia:string>#Features for each position or section defined by the tag#</dia:string>
           </dia:attribute>
           <dia:attribute name="visibility">
             <dia:enum val="0"/>
@@ -3341,7 +3341,7 @@
         <dia:real val="4"/>
       </dia:attribute>
       <dia:attribute name="name">
-        <dia:string>#Representation#</dia:string>
+        <dia:string>#Feature#</dia:string>
       </dia:attribute>
       <dia:attribute name="stereotype">
         <dia:string>##</dia:string>
