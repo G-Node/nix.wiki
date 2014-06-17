@@ -1,6 +1,6 @@
 == Development Status
 
-So far, the //NIX// project is now in an early Alpha stage and should not be seen as a final product. However, the data model as well as the HDF schama and the C++ api are feature complete and have been quite stable over the last few months ([[more|Development Status]]).
+So far, the //NIX// project is now in an early Alpha stage and should not be seen as a final product. However, the data model as well as the HDF schama and the C++ api are feature complete and have been quite stable over the last few months.
 
 == About NIX
 
