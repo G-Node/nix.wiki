@@ -44,7 +44,7 @@ You can navigate to a [[more detailed model description|Model Definition]]:
 ** [[Range|Model Definition#range]]
 * [[SimpleTag|Model Definition#simpletag]]
 * [[DataTag|Model Definition#datatag]]
-* [[Feature|Model Definition#feature]]
+* [[Feature|Model Definition#Feature]]
 * [[Source|Model Definition#source]]
 * [[Block|Model Definition#block]]
 
