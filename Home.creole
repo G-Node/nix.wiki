@@ -30,7 +30,7 @@ Due to its generic character of the //NIX// data model, there is not one single 
 
 As a reference implementation for the file format we developed a C++ library.
 
-The API documentation can be found [[here|http://g-node.github.io/pandora]].
+The API documentation can be found [[here|http://g-node.github.io/nix]].
 
 == Contribute to the Project
 
