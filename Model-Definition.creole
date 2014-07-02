@@ -110,7 +110,7 @@ realizations of Dimension have a label field providing a textual feature for the
 The //Set// entity describes a list of values or datasets, where the index of the values in the array doesn't represent a (real) dimension. This can be, for example, a histogram of categorial data, a set of signals, or a list of spike-times. A //Set// can have a label for each data index it defines, e.g. the categories of a histogram. A list of spike times would not define any labels (unless you want to give each individual spike a name). Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
 
 |=Name              |=Type                     |=Optional         |
-|id                 |String                    |false             |
+|index              |size_t                    |false             |
 |type               |Enum {Sample, Set, Range} |false             |
 |labels             |String[]                  |true              |
 
@@ -124,7 +124,7 @@ Range entity is used to specify an axis that has been sampled at irregular inter
 
 
 |=Name              |=Type                     |=Optional         |
-|id                 |String                    |false             |
+|index              |size_t                    |false             |
 |type               |Enum {Sample, Set, Range} |false             |
 |label              |String                    |true              |
 |unit               |String                    |true              |
@@ -154,7 +154,7 @@ axis of membrane potential recording that is sampled
 with a certain rate.
 
 |=Name              |=Type                     |=Optional         |
-|id                 |String                    |false             |
+|index              |size_t                    |false             |
 |type               |Enum {Sample, Set, Range} |false             |
 |label              |String                    |true              |
 |unit               |String                    |true              |
