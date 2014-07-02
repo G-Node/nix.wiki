@@ -256,11 +256,12 @@ DataTag entities are the second type of tags to annotate data. In contrast to th
 |definition         |String            |true              |
 |metadata           |Section           |true              |
 |positions          |DataArray         |false             |
+|units              |DataArray         |true              |
 |extents            |DataArray         |true              |
 |sources            |Source[]          |true              |
 |block              |Block             |false             |
 |references         |DataArray[]       |true              |
-|features    |Feature[]  |true              |
+|features           |Feature[]         |true              |
 
 
 === metadata (optional) 
