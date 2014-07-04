@@ -200,7 +200,6 @@ starting position and an extent.
 |extent             |Double[]          |true              |
 |units              |String[]          |true              |
 |sources            |Source[]          |true              |
-|block              |Block             |false             |
 |references         |DataArray[]       |false             |
 |features    |Feature  []|true              |
 
@@ -259,7 +258,6 @@ DataTag entities are the second type of tags to annotate data. In contrast to th
 |units              |String[]          |true              |
 |extents            |DataArray         |true              |
 |sources            |Source[]          |true              |
-|block              |Block             |false             |
 |references         |DataArray[]       |true              |
 |features           |Feature[]         |true              |
 
