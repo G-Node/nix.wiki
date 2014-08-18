@@ -67,15 +67,15 @@ void create_analog_signal_and_spikes(int steps, double stepsize, vector<double> 
 
 /**
    Helper that creates a nix representation of spike times which is
-   a DataTag that has the spike positions stored in a DataArray.
+   a MultiTag that has the spike positions stored in a DataArray.
    Storing it this way offers the opportunity to link the positions to an 
    analog signal, say the recorded membrane potential.
    See analog_signal_spikes.cpp example.
 */
-DataTag create_1d_spike_times(Block &block, const vector<double> &times,
+MultiTag create_1d_spike_times(Block &block, const vector<double> &times,
 			      const string &name, const string &label, 
 			      const string &unit){
-    DataTag spike_times;
+    MultiTag spike_times;
     DataArray times_array;
     SetDimension dim;  
   
@@ -87,7 +87,7 @@ DataTag create_1d_spike_times(Block &block, const vector<double> &times,
     dim = times_array.appendSetDimension();
     dim.labels(vector<string>{"trial 1"});
   
-    spike_times = block.createDataTag(name, "spike_times", times_array);
+    spike_times = block.createMultiTag(name, "spike_times", times_array);
   
     return spike_times;
 }
@@ -116,7 +116,7 @@ DataArray create_1d_analog_signal(Block &block, const vector<double> &signal,
 /**
    dumps data to cout
 */
-void write_output(DataTag &tag){
+void write_output(MultiTag &tag){
     DataArray times = tag.positions();
     vector<double> spike_data;
     times.getData(spike_data);
@@ -125,7 +125,7 @@ void write_output(DataTag &tag){
 
     cerr << endl;
     cerr << "Dumping stored spike data to cout! " << endl;
-    cerr << "\tGot data tag: " << tag << endl;
+    cerr << "\tGot multi-tag: " << tag << endl;
     cerr << "\tSpike times are stored in a DataArray with id: " << times.id();
     cerr << "\tThis contains " << spike_data.size() << " data points, i.e. spike times" << endl;
     cerr << endl;
@@ -188,16 +188,16 @@ int main(int args, char **argv)
     create_analog_signal_and_spikes(count, stepsize, voltage, spike_times);
     // store the ananlog signal in a dataArray
     DataArray signal_array = create_1d_analog_signal(block, voltage, "membrane voltage", "voltage", "V", "time", "s", stepsize);
-    // store the spike times in a dataTag
-    DataTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
-    //link both by setting the signal array as reference for the dataTag
+    // store the spike times in a MultiTag
+    MultiTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
+    //link both by setting the signal array as reference for the MultiTag
     times_tag.addReference(signal_array);
     tend = time(0); 
   
     cerr << "NIX tutorial: AnalogSignalSpikes - storing single simulated membrane potential plus the spikes detected in it!" << endl;
     cerr << "I just simulated  " << count << " time steps in a LIF model." << endl;
     cerr << "Stored " << voltage.size() << " analog values in one DataArray." << endl;
-    cerr << "Stored " << spike_times.size() << " spike times in one DataTag." << endl;
+    cerr << "Stored " << spike_times.size() << " spike times in one MultiTag." << endl;
     cerr << "It took me " << difftime(tend, tstart) <<" second(s)." << endl;
   
     if (with_output){

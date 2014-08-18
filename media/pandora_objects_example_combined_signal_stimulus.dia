@@ -1927,7 +1927,7 @@
         <dia:real val="8"/>
       </dia:attribute>
       <dia:attribute name="name">
-        <dia:string>#SimpleTag#</dia:string>
+        <dia:string>#Tag#</dia:string>
       </dia:attribute>
       <dia:attribute name="stereotype">
         <dia:string>##</dia:string>

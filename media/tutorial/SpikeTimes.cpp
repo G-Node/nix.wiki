@@ -66,15 +66,15 @@ vector<double> create_spike_times(int steps){
 
 /**
    Helper that creates a nix representation of spike times which is
-   a DataTag that has the spike positions stored in a DataArray.
+   a MultiTag that has the spike positions stored in a DataArray.
    Storing it this way offers the opportunity to link the positions to an 
    analog signal, say the recorded membrane potential.
    See analog_signal_spikes.cpp example.
  */
-DataTag create_1d_spike_times(Block &block, const vector<double> &times,
+MultiTag create_1d_spike_times(Block &block, const vector<double> &times,
 				const string &name, const string &label, 
 				const string &unit){
-  DataTag spike_times;
+  MultiTag spike_times;
   DataArray times_array;
   SetDimension dim;  
   
@@ -86,7 +86,7 @@ DataTag create_1d_spike_times(Block &block, const vector<double> &times,
   dim = times_array.appendSetDimension();
   dim.labels(vector<string>{"trial 1"});
   
-  spike_times = block.createDataTag(name, "spike_times", times_array);
+  spike_times = block.createMultiTag(name, "spike_times", times_array);
   
   return spike_times;
 }
@@ -94,7 +94,7 @@ DataTag create_1d_spike_times(Block &block, const vector<double> &times,
 /**
    dumps data to cout
  */
-void write_output(const DataTag &tag){
+void write_output(const MultiTag &tag){
   DataArray array = tag.positions();
   vector<double> data;
   array.getData(data);
@@ -104,7 +104,7 @@ void write_output(const DataTag &tag){
 
   cerr << endl;
   cerr << "Dumping stored data to cout! " << endl;
-  cerr << "\tGot data tag: " << tag << endl;
+  cerr << "\tGot multi-tag: " << tag << endl;
   cerr << "\tSpike times are stored in a DataArray with id: " << array.id();
   cerr << "\tThis contains " << data.size() << " data points, i.e. spike times" << endl;
   cerr << endl;
@@ -132,7 +132,7 @@ int main(int args, char **argv)
   File file = create_file(file_name);
   Block block = file.createBlock("Recording", "recording");
   vector<double> spike_times = create_spike_times(count);
-  DataTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
+  MultiTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
   tend = time(0); 
 
   cerr << "NIX tutorial: spike times!" << endl;

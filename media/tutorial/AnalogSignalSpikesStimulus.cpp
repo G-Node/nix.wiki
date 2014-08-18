@@ -82,15 +82,15 @@ void create_analog_signal_and_spikes(int steps, double stepsize, vector<double> 
 
 /**
    Helper that creates a nix representation of spike times which is
-   a DataTag that has the spike positions stored in a DataArray.
+   a MultiTag that has the spike positions stored in a DataArray.
    Storing it this way offers the opportunity to link the positions to an 
    analog signal, say the recorded membrane potential.
    See analog_signal_spikes.cpp example.
 */
-DataTag create_1d_spike_times(Block &block, const vector<double> &times,
+MultiTag create_1d_spike_times(Block &block, const vector<double> &times,
 			      const string &name, const string &label, 
 			      const string &unit){
-    DataTag spike_times;
+    MultiTag spike_times;
     DataArray times_array;
     SetDimension dim;  
   
@@ -102,7 +102,7 @@ DataTag create_1d_spike_times(Block &block, const vector<double> &times,
     dim = times_array.appendSetDimension();
     dim.labels(vector<string>{"trial 1"});
   
-    spike_times = block.createDataTag(name, "spike_times", times_array);
+    spike_times = block.createMultiTag(name, "spike_times", times_array);
   
     return spike_times;
 }
@@ -184,7 +184,7 @@ void dump_event_array(const DataArray &array) {
 /**
    dumps data to cout
 */
-void write_output(SimpleTag &tag) {
+void write_output(Tag &tag) {
     vector<DataArray> references = tag.references();
     for(size_t i =0; i < references.size(); i++){
         if(references[i].type() == "analog_signal"){
@@ -221,24 +221,24 @@ int main(int args, char **argv)
     create_analog_signal_and_spikes(count, stepsize, voltage, spike_times, stimulus);
     // store the analog signal in a dataArray
     DataArray voltage_array = create_1d_analog_signal(block, voltage, "membrane voltage", "voltage", "V", "time", "s", stepsize);
-    // store the spike times in a dataTag
-    DataTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
+    // store the spike times in a MultiTag
+    MultiTag times_tag = create_1d_spike_times(block, spike_times, "spike times", "time", "s");
     // store the stimulus in a dataArrray
     DataArray stimulus_array = create_1d_analog_signal(block, stimulus, "stimulus", "current", "nA", "time", "s", stepsize);
-    // link voltage array and spike times by setting the voltage array as reference for the dataTag
+    // link voltage array and spike times by setting the voltage array as reference for the MultiTag
     times_tag.addReference(voltage_array);
-    // link stimulus and responses using a simpleTag referencing the response and saying it is represented by the stimulus
+    // link stimulus and responses using a Tag referencing the response and saying it is represented by the stimulus
     vector<DataArray> references;
     references.push_back(voltage_array);
     references.push_back(times_tag.positions());
-    SimpleTag stimulus_tag = block.createSimpleTag("current stimulus", "stimulus", references);
+    Tag stimulus_tag = block.createTag("current stimulus", "stimulus", references);
     stimulus_tag.createRepresentation(stimulus_array, LinkType::Untagged);
     tend = time(0); 
   
     cerr << "NIX tutorial: AnalogSignalSpikes - storing single simulated membrane potential plus the spikes detected in it!" << endl;
     cerr << "I just simulated  " << count << " time steps in a LIF model." << endl;
     cerr << "Stored " << voltage.size() << " analog values in one DataArray." << endl;
-    cerr << "Stored " << spike_times.size() << " spike times in one DataTag." << endl;
+    cerr << "Stored " << spike_times.size() << " spike times in one MultiTag." << endl;
     cerr << "Stored " << stimulus.size() << " stimulus samples in one DataArray." << endl;
     cerr << "It took me " << difftime(tend, tstart) <<" second(s)." << endl;
   

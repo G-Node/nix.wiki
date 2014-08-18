@@ -1929,7 +1929,7 @@
         <dia:real val="6.4000000000000004"/>
       </dia:attribute>
       <dia:attribute name="name">
-        <dia:string>#DataTag#</dia:string>
+        <dia:string>#MultiTag#</dia:string>
       </dia:attribute>
       <dia:attribute name="stereotype">
         <dia:string>##</dia:string>

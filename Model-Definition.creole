@@ -182,9 +182,9 @@ This entry may be used to define a starting point
 different from 0. The offset is given in terms of the specified unit.
 
 
-== SimpleTag
+== Tag
 
-SimpleTag entities are used to annotate the data. A SimpleTag can be
+Tag entities are used to annotate the data. A Tag can be
 a variety of things from events one wants to mark or the
 presentation of a certain stimulus etc. Thus, they have a
 starting position and an extent.
@@ -237,15 +237,15 @@ to milliseconds). If a unit for one or more dimensions of the DataArray is unset
 
 === features (optional)
 
-Array of Feature entities. Each SimpleTag itself
+Array of Feature entities. Each Tag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
 have a defined position, but also a waveform. This kind of data that is associated with a Tag can
 be defined by another DataArray referenced in the field features. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
 like spike width and height).
 
-== DataTag
+== MultiTag
 
-DataTag entities are the second type of tags to annotate data. In contrast to the SimpleTag the DataTag is used to annotate at multiple positions and with multiple extends. 
+MultiTag entities are the second type of tags to annotate data. In contrast to the Tag the MultiTag is used to annotate at multiple positions and with multiple extends. 
 
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
@@ -281,7 +281,7 @@ Tag objects can reference one or many DataArray entities for each position entry
 
 === features (optional)
 
-Array of Feature entities. Each DataTag itself
+Array of Feature entities. Each MultiTag itself
 may contain some data. For example: A detected spike in a referenced signal, may not only
 have a defined position, but also a waveform. This kind of data that is associated with a Tag can
 be defined by another DataArray referenced in the field features. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
@@ -384,5 +384,5 @@ experiment.
 |metadata           |Section           |true              |
 |sources            |Source[]          |true              |
 |data_arrays        |DataArray[]       |true              |
-|simple_tags        |Tag[]             |true              |
-|data_tags          |Tag[]             |true              |
+|tags               |Tag[]             |true              |
+|multi_tags         |MultiTag[]        |true              |

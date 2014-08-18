@@ -74,10 +74,10 @@ Entities of the type //Block// can only be stored at the first hierarchy level a
       // all sources in this block
     group:data_arrays
       // all data arrays in this block
-    group:data_tags
-      // all data tags in this block
-    group:simple_tags
-      // all simple tags in this block
+    group:multi_tags
+      // all multi-tags in this block
+    group:tags
+      // all tags in this block
 }}}
 
 === DataArray
@@ -149,15 +149,15 @@ Dimensions //Set//, //Range//, and //Sample// can only be defined inside the gro
 
 
 === Tags
-We define two types of tags which can be used to tag data in two different forms, //Simple Tag// and //Data Tag//.
+We define two types of tags which can be used to tag data in two different forms, //Tag// and //Multi Tag//.
 
-==== Simple Tag
-Entities of the type //Simple Tag// can only be defined inside first hierarchy level of the group 'simple_tags' of the parent block. 
+==== Tag
+Entities of the type //Tag// can only be defined inside first hierarchy level of the group 'tags' of the parent block. 
 \\TODO the purpose of this entity
-The structure of a //Simple Tag// in a HDF5 file is defined as depicted below:
+The structure of a //Tag// in a HDF5 file is defined as depicted below:
 
 {{{
-  group:<simple_tag_id>
+  group:<tag_id>
     attribute:type = string
     attribute:name = string
     attribute:definition = string
@@ -170,12 +170,12 @@ The structure of a //Simple Tag// in a HDF5 file is defined as depicted below:
     group:features   
 }}}
 
-==== Data Tag
-Entities of the type //Data Tag// can only be defined inside first hierarchy level of the group 'data_tags' of the parent block. 
+==== Multi-Tag
+Entities of the type //Multi-Tag// can only be defined inside first hierarchy level of the group 'multi_tags' of the parent block. 
 \\TODO the purpose of this entity
-The structure of a //Data Tag// in a HDF5 file is defined as depicted below:
+The structure of a //Multi-Tag// in a HDF5 file is defined as depicted below:
 {{{
-  group:<data_tag_id>
+  group:<multi_tag_id>
     attribute:type = string
     attribute:name = string
     attribute:definition = string
@@ -334,11 +334,11 @@ The following listing gives an example how the file structure would look like an
                 attribute:sampling_interval = 0.001
                 attribute:offset = -0.002
         
-        group:data_tags
+        group:multi_tags
            []
        
-        group:simple_tags
-          group:simple_tag_id01
+        group:tags
+          group:tag_id01
             attribute:name = 'spike01'
             attribute:type = 'spiketime'
             dataset:position = [0.254]

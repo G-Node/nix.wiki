@@ -19,7 +19,7 @@ elements of the models a domain specific, semantic context.
 == Model for Data
 
 The //NIX// model for data consists of five main elements: //Block//,
-//DataArray//, //SimpleTag//, //DataTag//, and //Source//. A //Block//
+//DataArray//, //Tag//, //MultiTag//, and //Source//. A //Block//
 entity acts as a node that contains all other entities of the data
 model, it can be considered as something like a collection of data or
 a dataset. A //DataArray// is a multidimensional array of data that
@@ -28,8 +28,8 @@ as data type number of dimensions unit etc. Furthermore a
 //DataArray// entity has a of dimension descriptor for each dimension,
 that provides information like sampling interval, unit or label. In
 brief: the //DataArray// already provides enough information to
-interpret its content and e.g. generate a plot. The //DataTag//,
-//SimpleTag// entities is mainly used to define regions of interests
+interpret its content and e.g. generate a plot. The //MultiTag//,
+//Tag// entities is mainly used to define regions of interests
 or certain points inside one or many //DataArray// entities. Therefore
 a //Tags// can be represent all kinds of different elements, for
 example an event, a spike train, an epoch or a segment. //Source//
@@ -42,8 +42,8 @@ You can navigate to a [[more detailed model description|Model Definition]]:
 ** [[Sample|Model Definition#sample]]
 ** [[Set|Model Definition#set]]
 ** [[Range|Model Definition#range]]
-* [[SimpleTag|Model Definition#simpletag]]
-* [[DataTag|Model Definition#datatag]]
+* [[Tag|Model Definition#tag]]
+* [[MultiTag|Model Definition#multitag]]
 * [[Feature|Model Definition#Feature]]
 * [[Source|Model Definition#source]]
 * [[Block|Model Definition#block]]
@@ -69,7 +69,7 @@ The model for storing metadata is largely equivalent to the [[odML|http://www.fr
 The major entities of the data model (Block, Tag, DataArray and Source) contain the metadata
 field which is used to link between data and metadata. The link is established by refrencing the
 id of the corresponding metadata section. There can be only one link from a data model entity to a section in the metadata. A Information that can be found in the linked section and all its children is assumed to related to the linking data entity. There is one specificity: if the type of the section and data object match, the connection between them are considered to be of the extends type that is, the information of the data object
-directly exends the information provided in the metadata and vice versa. If they do not match, metadata object and data object are related in a has a kind of connection. They belong to each other but the data object is not a further specification of the metadata object. For example we can relate a section describing a stimulus (type stimulus) to a DataArray of the same type indicating that the contained data is the realization of the stimulus. On the other hand the same section can be linked to a DataTag object of the type “analogSignal” which
+directly exends the information provided in the metadata and vice versa. If they do not match, metadata object and data object are related in a has a kind of connection. They belong to each other but the data object is not a further specification of the metadata object. For example we can relate a section describing a stimulus (type stimulus) to a DataArray of the same type indicating that the contained data is the realization of the stimulus. On the other hand the same section can be linked to a MultiTag object of the type “analogSignal” which
 would indicate that the analog signal in the specified range was evoked using that stimulus but is not the stimulus time-course itself.
 
 == Examples
