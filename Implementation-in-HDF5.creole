@@ -16,6 +16,19 @@ A //group// named 'foo' with an attribute named 'greeting' and the value 'hello 
     attribute:greeting = 'hello world'
 }}}
 
+An optional //subgroup// or attribute is enclosed in square brackets:
+
+{{{
+  group:bar
+    [attribute:definition] = 'group definition' // optional attribute
+}}}
+
+A //group// which is a reference ([[hard links|http://www.hdfgroup.org/HDF5/doc/Glossary.html#Glossary-LinkHard]]) to another group in the same file has an note in comments:
+
+{{{
+  group:foo DataArray  // a reference to a DataArray
+}}}
+
 For datasets the following annotations are used:
 
 {{{
@@ -31,15 +44,15 @@ For datasets the following annotations are used:
 
 == General rules
 
-  * All HDF5 elements representing an entity of the model for data or metadata are named with their //id//.
+  * All HDF5 elements representing an entity of the model for data or metadata are named with their //name//.
   * All optional attributes that are empty or set to NULL have to be omitted.
   * 1 - n connections in the data model are represented in a nested, tree-like, structure in HDF5.
-  * n - m connections are represented in a flat way. 
+  * n - m connections are represented using references ([[hard link|http://www.hdfgroup.org/HDF5/doc/Glossary.html#Glossary-LinkHard]]) to related groups.
 
 
 == File Structure
 
-The root of a HDF5 file implementing this standard contains a set of //attributes// describing the version and name of the schema as well as time stamps with the creation date an the last update. Further the root contains two //groups// named metadata and data. 
+The root of a HDF5 file implementing this standard contains a set of //attributes// describing the version, format as well as time stamps with the creation date an the last update. Further the root contains two //groups// named metadata and data. 
 
 {{{
   root:
@@ -48,9 +61,7 @@ The root of a HDF5 file implementing this standard contains a set of //attribute
     attribute:created_at = date
     attribute:updated_at = date
     group:metadata
-      ...
     group:data
-      ...
 }}} 
 
 A third //group// named 'terminology' is reserved for future use.
@@ -64,20 +75,18 @@ All entities of the data model are stored under the path '/data' in the HDF5 fil
 
 Entities of the type //Block// can only be stored at the first hierarchy level at the '/data' path. Blocks always have the following structure.
 {{{
-  group:<block_id>
+  group:<block_name>
     attribute:type = string
     attribute:name = string
-    attribute:definition = string
-    attribute:date = date
-    attribute:metadata = string
-    group:sources
-      // all sources in this block
-    group:data_arrays
-      // all data arrays in this block
-    group:multi_tags
-      // all multi-tags in this block
-    group:tags
-      // all tags in this block
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [group:metadata] = Section         // a reference to a metadata Section
+    [group:sources] = Source[]         // all sources in this block
+    [group:data_arrays] = DataArray[]  // all data arrays in this block
+    [group:multi_tags] = DataArray[]   // all multi-tags in this block
+    [group:tags] = DataArray[]         // all tags in this block
 }}}
 
 === DataArray
@@ -85,26 +94,30 @@ Entities of the type //Block// can only be stored at the first hierarchy level a
 Entities of the type //DataArray// can only be defined in the group called 'data_arrays' of its respective //Block//. The path to a //DataArray// can therefore always be defined like this:
 
 {{{
-  /data/<block_id>/data_arrays/<data_array_id>
+  /data/<block_name>/data_arrays/<data_array_name>
 }}}
 
 In HDF5 //DataArray// objects always have the following structure:
 
 {{{
-  group:<data_array_id>
+  group:<data_array_name>
     attribute:type = string
     attribute:name = string
-    attribute:definition = string
-    attribute:label = string
-    attribute:unit = string
-    attribute:metadata = string
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [attribute:label] = string
+    [attribute:unit] = string
+    [expansion_origin] = double
+    [group:metadata] = Section        // a reference to a metadata Section
+    [group:dimensions] = Dimension[]  // definition of all dimensions
     dataset:data = <data_type>[]...n
-    dataset:sources = string[]
-    group:dimensions
-      // definition of all dimensions of the data array
+    [dataset:polynom_oefficients] = double[]
+    [dataset:sources] = Source[]
 }}}
 
-The field 'data_type' that is defined in the model is defined becomes part of the dataspace definition of the hdf5 data dataset and thus is not represented in a distinct field. Native data types names will be mapped to the data types of HDF5 as defined in the following table:
+The field 'data_type' that is defined in the model becomes part of the dataspace definition of the hdf5 'data' dataset and thus is not represented in a distinct field. Native data type names will be mapped to the data types of HDF5 as defined in the following table:
 
 |=Type name           |=HDF5 data type        |
 |byte                 |H5T_STD_I8LE           |
@@ -123,27 +136,24 @@ Dimensions //Set//, //Range//, and //Sample// can only be defined inside the gro
 
 {{{
   // Set
-  group:<dimension_id>
-    attribute:order: int
+  group:<dimension_order>
     attribute:dimension_type = 'set'
-    dataset:labels = string[]
+    [dataset:labels] = string[]
 
   // Range
-  group:<dimension_id>
-    attribute:order: int
+  group:<dimension_order>
     attribute:dimension_type = 'range'
-    attribute:label = string
-    attribute:unit = string
+    [attribute:label] = string
+    [attribute:unit] = string
     dataset:tics = double[]
 
   // Sample
-  group:<dimension_id>
-    attribute:order: int
+  group:<dimension_order>
     attribute:dimension_type = 'sample'
-    attribute:label = string
-    attribute:unit = string
     attribute:sampling_interval = double
-    attribute:offset = double
+    [attribute:label] = string
+    [attribute:unit] = string
+    [attribute:offset] = double
 
 }}}
 
@@ -157,17 +167,20 @@ Entities of the type //Tag// can only be defined inside first hierarchy level of
 The structure of a //Tag// in a HDF5 file is defined as depicted below:
 
 {{{
-  group:<tag_id>
+  group:<tag_name>
     attribute:type = string
     attribute:name = string
-    attribute:definition = string
-    attribute:metadata = string
-    dataset:sources = string[]
-    dataset:units = string[]
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [group:sources] = Source[]
+    [group:references] = DataArray[]
+    [group:features] = Feature[]
+    [group:metadata] = Section        // a reference to a metadata Section
     dataset:position = double[]
-    dataset:extent = double[]
-    dataset:references = string[]       
-    group:features   
+    [dataset:extent] = double[]
+    [dataset:units] = string[]
 }}}
 
 ==== Multi-Tag
@@ -175,16 +188,19 @@ Entities of the type //Multi-Tag// can only be defined inside first hierarchy le
 \\TODO the purpose of this entity
 The structure of a //Multi-Tag// in a HDF5 file is defined as depicted below:
 {{{
-  group:<multi_tag_id>
+  group:<multi_tag_name>
     attribute:type = string
     attribute:name = string
-    attribute:definition = string
-    attribute:metadata = string
-    dataset:sources = string[]
-    dataset:positions = string     //references a Data_Array
-    dataset:extents = string       //references a Data_Array
-    dataset:references = string[]  //references Data_Arrays    
-    group:features
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    group:positions = DataArray      // reference to a DataArray with positions
+    [group:metadata] = Section       // reference to a metadata Section
+    [group:sources] = Source[]
+    [group:extents] = DataArray      // reference to a DataArray with extents
+    [group:references] = DataArray[] // referenced DataArrays
+    [group:features] = Feature[]
 }}}
 
 === Feature
@@ -192,9 +208,12 @@ The structure of a //Multi-Tag// in a HDF5 file is defined as depicted below:
 The definition of //Feature// entities is strictly restricted to the group 'features' of parent //Tag// entities. The schema below describes the structure:
 
 {{{
-  group:<feature_id>
+  group:<feature_name>
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
     attribute:link_type = enum{tagged, untagged, indexed}
-    attribute:data = string
+    group:data = DataArray  // reference to a DataArray
 }}}
 
 === Source
@@ -202,13 +221,15 @@ The definition of //Feature// entities is strictly restricted to the group 'feat
 Entities of the type //Source// can only be defined inside the group 'sources' of the parent //Block// entity.
 
 {{{
-  group:<source_id>
+  group:<source_name>
     attribute:type = string
     attribute:name = string
-    attribute:definition = string
-    attribute:metadata = string
-    attribute:parent_source = string
-    group:sources
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [group:metadata] = Section      // reference to a metadata Section
+    [group:sources] = Source[]      
 }}}
 
 == Metadata model
@@ -219,156 +240,41 @@ Feature of the metadata model (odML) in HDF5. Metadata objects can only be locat
 === Section
 
 {{{
-  group:<section_id>
-    attribute:name = string
+  group:<section_name>
     attribute:type = string
-    attribute:definition = string
-    attribute:link = string
-    attribute:include = string
-    attribute:repository = string
-    attribute:mapping = string
-    attribute:parent_section = string
-    group:properties
-    group:sections
-}}}
-
-=== Property
-
-{{{
-  group:<property_id>
     attribute:name = string
-    attribute:definition = string
-    attribute:unit = string
-    attribute:data_type = string
-    attribute:mapping = string
-    group:values
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [attribute:link] = string
+    [attribute:repository] = string
+    [attribute:mapping] = string
+    [group:properties] = Property[]
+    [group:sections] = Sections[]
 }}}
 
-=== Value
+=== Property and Value
 
-The //values// dataset is a compound dataset that actually stores the values of a property.
+The //property// dataset is a compound dataset that actually stores the values of a property.
+
 {{{
-  dataset:<value_id>
-    member:value = property.data_type
+  dataset:<property_name>           // compound type dataset
+    attribute:name = string
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [attribute:unit] = string
+    [attribute:mapping] = string
+    member:value = <data_type>
     member:uncertainty = double
-    member:filename = string
-    member:checksum = string
-    member:encoder = string
     member:reference = string
+    member:filename = string
+    member:encoder = string
+    member:checksum = string
 }}}
 
-== Schematic file structure overview
-
-The following listing gives an example how the file structure would look like and indicates how one entity references another. Please note, that empty elements are omitted.
-
-{{{
-  root:
-    attribute:format = 'pandora'
-    attribute:version = '1.0'
-    attribute:created_at = 2013-02-01
-    attribute:updated_at = 2013-02-01
-
-    group:metadata
-      attribute:author = 'John Doe'
-      attribute:date = '2013-02-01'
-      attribute:version = '1.0'
-      attribute:repository = 'http://www...'
-      group:section_id01
-        attribute:name = 'Session01'
-        attribute:type = 'recording'
-        group:properties
-          group:property_id1
-            attribute:name = 'Experimenter'
-            attribute:data_type = 'string'
-            dataset:values
-              member:value = 'John Doe'
-         group:property_id02
-           ...
-      group:section_id02
-        attribute:name = 'Amplifier'
-        attribute:type = 'hardware/amplifier'
-          ...
-      group:section_id03
-        attribute:name = 'Animal01'
-        attribute:type = 'subject'
-          ...
-        group:sections
-          group:section_id04
-            attribute:name = 'Cell01'
-            attribute:type = 'cell'
-            attribute:parent_section = 'section_id03'
-            ...
-
-    group:data
-      block:block_id01
-
-        group:data_arrays
-          group:data_array_id01
-            attribute:name = 'My first recording.'
-            attribute:type = 'analog_signal'
-            attribute:label = 'voltage'
-            attribute:unit = 'mV'
-            attribute:metadata = 'section_id01'
-            dataset:data = <data_type>[]...n
-            group:dimensions
-              group:dimension_id01
-                attribute:order = '0'
-                attribute:dimension_type = 'sample'
-                attribute:label = 'time'
-                attribute:unit = 's'
-                attribute:sampling_interval = '0.001'
-                attribute:offset = '0.0'
-          group:data_array_id02
-            attribute:name = '1st spike waveform'
-            attribute:type = 'analog_signal'
-            attribute:definition = 'Waveform of the spike, plus 2 ms before spike'
-            attribute:label = 'voltage'
-            attribute:unit = 'mV'
-            dataset:data = <data_type>[]...n 
-            group:dimensions
-              group:dimension_id02
-                attribute:order = '0'
-                attribute:dimension_type = 'sample'
-                attribute:label = 'time'
-                attribute:unit = 's'
-                attribute:sampling_interval = 0.001
-                attribute:offset = -0.002
-        
-        group:multi_tags
-           []
-       
-        group:tags
-          group:tag_id01
-            attribute:name = 'spike01'
-            attribute:type = 'spiketime'
-            dataset:position = [0.254]
-            dataset:units = ['s']
-            dataset:extent = [0.0]
-            dataset:references = ['data_array_id01']       
-            group:features
-              group:feature_id01
-                attribute:link_type = 'untagged'
-                attribute:data = data_array_id02
-
-        group:sources
-          group:source_id01
-            attribute:type = 'hardware'
-            attribute:name = 'Amplifier'
-            attribute:metadata = 'section_id02'
-          group:source_id02
-            attribute:type = 'subject'
-            attribute:name = 'Animal01'
-            attribute:metadata = 'section_id03'
-            group:sources
-              group:source_id03
-                attribute:type = 'neuron'
-                attribute:name = 'Cell01'
-                attribute:metadata = 'section_id04'
-                attribute:parent_source = 'source_id02'
-
-      block:block_id02
-        ...
-}}} 
 
 
 == Example
