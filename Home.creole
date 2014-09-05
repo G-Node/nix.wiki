@@ -1,18 +1,3 @@
-== Development Status
-
-The //NIX// project is now in a Beta stage and should not be seen as a final product. However, the data model as well as the HDF schema and the C++ api are feature complete and should undergo little to no changes in the future.
-
-An Ubuntu PPA with the Beta version can be installed by adding the following software sources to your system:
-
-```
-deb http://ppa.launchpad.net/gnode/nix/ubuntu trusty main
-deb-src http://ppa.launchpad.net/gnode/nix/ubuntu trusty main
-```
-Modify "trusty" (=14.04) to "precise" (="12.04") if you are running the Ubuntu 12.04 LTS.
-The Beta version source can be found as release here on github: [[Beta 1|https://github.com/G-Node/nix/releases/tag/0.10.1]]
-
-Also we provide bindings for python2.7 for windows and a windows installer for nix, grab both here: [[Beta 1|https://github.com/G-Node/nix/releases/tag/0.10.1]]
-
 == About NIX
 
 The //NIX// project (previously called //Pandora//) started in the context of the Electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such, the Task Force aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
