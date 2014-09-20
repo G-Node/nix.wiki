@@ -305,7 +305,7 @@ The //link_type// can assume one of the three values defined in the enumeration:
 
 **tagged** indicates that position and extend of the Tag entity are also applied to the data used as a feature.
 
-**untagged** indicates that the complete data references in this Feature is to taken into account.
+**untagged** indicates that the complete data references in this Feature has to be taken into account.
 
 **indexed** indicates that the feature has to be accessed according to the index of the respective position entry.
 
