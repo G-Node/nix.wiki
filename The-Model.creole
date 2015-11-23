@@ -1,14 +1,14 @@
 == Overview
 
 The design principle of the data model used by //NIX//, was to create a
-rather minimalistic, generic, yet expressive model, that is able to
+rather minimalist, generic, yet expressive model, that is able to
 represent data stored in other widely used formats or models like
 Neuroshare or NEO without any loss of information. Due to its generic
 approach, the data model is furthermore able to represent also other
 kinds of data used in the field e.g. image data or image stacks.
 
 Since //NIX// was also designed to annotate data with metadata the
-model includes the odML model for metadata for thid purpose. odML was
+model includes the odML model for metadata for this purpose. odML was
 published by Jan Grewe et al. (2011).
 
 Neither the model for data nor the model for metadata (odML) are
@@ -18,22 +18,26 @@ elements of the models a domain specific, semantic context.
 
 == Model for Data
 
-The //NIX// model for data consists of five main elements: //Block//,
-//DataArray//, //Tag//, //MultiTag//, and //Source//. A //Block//
-entity acts as a node that contains all other entities of the data
-model, it can be considered as something like a collection of data or
-a dataset. A //DataArray// is a multidimensional array of data that
-provides some additional information about the data it contains, such
-as data type number of dimensions unit etc. Furthermore a
+The //NIX// model for data consists of six main elements: //Block//,
+//DataArray//, //Tag//, //MultiTag//, and //Source// and //Group//. A
+//Block// entity acts as a node that contains all other entities of
+the data model, it can be considered as something like a collection of
+data or a dataset. A //DataArray// is a multidimensional array of data
+that provides some additional information about the data it contains,
+such as data type number of dimensions unit etc. Furthermore a
 //DataArray// entity has a of dimension descriptor for each dimension,
 that provides information like sampling interval, unit or label. In
 brief: the //DataArray// already provides enough information to
 interpret its content and e.g. generate a plot. The //MultiTag//,
-//Tag// entities is mainly used to define regions of interests
-or certain points inside one or many //DataArray// entities. Therefore
-a //Tags// can be represent all kinds of different elements, for
-example an event, a spike train, an epoch or a segment. //Source//
-entities can define the provenance of a //Tag// or //DataArray//.
+//Tag// entities is mainly used to define regions of interests or
+certain points inside one or many //DataArray// entities. Therefore a
+//Tags// can be represent all kinds of different elements, for example
+an event, a spike train, an epoch or a segment. //Source// entities
+can define the provenance of a //Tag// or //DataArray//. The
+//Group//, finally acts as a simple grouping element which, in its
+current form, just expresses, that the memebers of the group
+(dataArrays, tags and multiTags) somehow belong together. A //Group//
+can link to //Sources// and can have metadata attached to it.
 
 You can navigate to a [[more detailed model description|Model Definition]]:
 * [[General Description|Model Definition#General Description]]
@@ -47,14 +51,13 @@ You can navigate to a [[more detailed model description|Model Definition]]:
 * [[Feature|Model Definition#Feature]]
 * [[Source|Model Definition#source]]
 * [[Block|Model Definition#block]]
+* [[Group|Model Definition#group]]
 
 Depicted in the following image is a simplified version of the data
-model, that demonstrates how those basic entity types can describe a
+model, that demonstrates how the basic entity types can describe a
 dataset containing an annotated analogsignal.
 
 {{media/pandora_example_signal.png}}
-
-
 
 
 == Metadata Model
@@ -67,9 +70,9 @@ The model for storing metadata is largely equivalent to the [[odML|http://www.fr
 === Integration of data and metadata
 
 The major entities of the data model (Block, Tag, DataArray and Source) contain the metadata
-field which is used to link between data and metadata. The link is established by refrencing the
+field which is used to link between data and metadata. The link is established by referencing the
 id of the corresponding metadata section. There can be only one link from a data model entity to a section in the metadata. A Information that can be found in the linked section and all its children is assumed to related to the linking data entity. There is one specificity: if the type of the section and data object match, the connection between them are considered to be of the extends type that is, the information of the data object
-directly exends the information provided in the metadata and vice versa. If they do not match, metadata object and data object are related in a has a kind of connection. They belong to each other but the data object is not a further specification of the metadata object. For example we can relate a section describing a stimulus (type stimulus) to a DataArray of the same type indicating that the contained data is the realization of the stimulus. On the other hand the same section can be linked to a MultiTag object of the type “analogSignal” which
+directly extends the information provided in the metadata and vice versa. If they do not match, metadata object and data object are related in a has a kind of connection. They belong to each other but the data object is not a further specification of the metadata object. For example we can relate a section describing a stimulus (type stimulus) to a DataArray of the same type indicating that the contained data is the realization of the stimulus. On the other hand the same section can be linked to a MultiTag object of the type “analogSignal” which
 would indicate that the analog signal in the specified range was evoked using that stimulus but is not the stimulus time-course itself.
 
 == Examples

@@ -1,19 +1,24 @@
 == General Description
 
-Common to all entities is that they have an id, a name (freely assignable), a definition, and a
-type (except for the Dimension which does not have a type and name field). The type is of
-outstanding importance because it provides the context to understand the stored data. Further it
-assumes a central role in the linking between data and metadata (see below).
+Common to all entities is that they have an id, a name (freely
+assignable), a definition, and a type (except for the Dimension which
+does not have a type and name field). The type is of outstanding
+importance because it provides the context to understand the stored
+data. Further it assumes a central role in the linking between data
+and metadata (see below).
 
 
 {{media/pandora_schema.png}}
 
 === id (obligatory)
 
-Unique string which is used to identify and to reference data and metadata
-objects. In order to avoid collisions even in large collections of data from different sources,
-the id consists of a domain prefix followed by a random 64 digit hexadecimal number, both separated by an underscore. It is recommended to use a registered DNS domain as a prefix (e.g.
-g-node.org) but this is not a requisite constraint.
+Unique string which is used to identify and to reference data and
+metadata objects. In order to avoid collisions even in large
+collections of data from different sources, the id consists of a
+domain prefix followed by a random 64 digit hexadecimal number, both
+separated by an underscore. It is recommended to use a registered DNS
+domain as a prefix (e.g.  g-node.org) but this is not a requisite
+constraint.
 
 === type (obligatory)
 
@@ -227,25 +232,32 @@ Tag objects can reference one or many DataArray entities for each position entry
 
 === units (optional)
 
-Array of SI units that specifies the units in which //position// and //extent// are
-given. In combination with the dimensions definition of each referenced DataArray and the
-values defined in position and extent this set of units can be used to calculate the array indices
-for the position and extent inside referenced data. In order to achieve this, it is necessary that
-the units defined in a Tag can be mapped to the units of the referenced DataArray (e.g. seconds
-to milliseconds). If a unit for one or more dimensions of the DataArray is unset or has the value
-’none’ the corresponding entries for position or extent are interpreted directly as array indices.
+Array of SI units that specifies the units in which //position// and
+//extent// are given. In combination with the dimensions definition of
+each referenced DataArray and the values defined in position and
+extent this set of units can be used to calculate the array indices
+for the position and extent inside referenced data. In order to
+achieve this, it is necessary that the units defined in a Tag can be
+mapped to the units of the referenced DataArray (e.g. seconds to
+milliseconds). If a unit for one or more dimensions of the DataArray
+is unset or has the value ’none’ the corresponding entries for
+position or extent are interpreted directly as array indices.
 
 === features (optional)
 
-Array of Feature entities. Each Tag itself
-may contain some data. For example: A detected spike in a referenced signal, may not only
-have a defined position, but also a waveform. This kind of data that is associated with a Tag can
-be defined by another DataArray referenced in the field features. Each position can have a set of representations (e.g. the waveform of a detected spike and further spike characteristics
-like spike width and height).
+Array of Feature entities. Each Tag itself may contain some data. For
+example: A detected spike in a referenced signal, may not only have a
+defined position, but also a waveform. This kind of data that is
+associated with a Tag can be defined by another DataArray referenced
+in the field features. Each position can have a set of representations
+(e.g. the waveform of a detected spike and further spike
+characteristics like spike width and height).
 
 == MultiTag
 
-MultiTag entities are the second type of tags to annotate data. In contrast to the Tag the MultiTag is used to annotate at multiple positions and with multiple extends. 
+MultiTag entities are the second type of tags to annotate data. In
+contrast to the Tag the MultiTag is used to annotate at multiple
+positions and with multiple extends.
 
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
@@ -374,6 +386,27 @@ A Block is the top level grouping element for data objects that somehow are rela
 other. It is a requirement, that every data object has to be associated with one Block object. This
 way a block can be seen as something that represents a dataset or the combined results of an
 experiment.
+
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|type               |String            |false             |
+|date               |Date              |false             |
+|name               |String            |false             |
+|definition         |String            |true              |
+|metadata           |Section           |true              |
+|sources            |Source[]          |true              |
+|data_arrays        |DataArray[]       |true              |
+|tags               |Tag[]             |true              |
+|multi_tags         |MultiTag[]        |true              |
+
+
+== Group
+
+The Group establishes subgroups below the Block while entities can be
+part of multiple Groups. A Group can contain DataArrays, Tags and
+MultiTags. It further allows linking to Sources and to attach
+metadata.
+
 
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |

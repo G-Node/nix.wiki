@@ -1,9 +1,25 @@
-In this section we want to describe how the previously described model for data and metadata can be stored in a [[HDF5|http://www.hdfgroup.org/HDF5/]] file. HDF5 provides three elements that define the structure of the format. A //group// can contain zero or more //group//, //dataset// or //attribute// objects. An //attribute// in HDF5 is represented by a name and one ore more values of the same datatype. The probably most important structuring element in HDF5 is the //dataset//: it can contain arbitrary data in a multidimensional array and stores information about its dimensionality, data type and a name. A //dataset// may further contain zero or more //attributes//.
-Since all elements defined in HDF5 have a name, they can be referenced by a [[path|http://www.hdfgroup.org/HDF5/Tutor/fileorg.html]].
+In this section we want to describe how the previously described model
+for data and metadata can be stored in a
+[[HDF5|http://www.hdfgroup.org/HDF5/]] file. HDF5 provides three
+elements that define the structure of the format. A //group// can
+contain zero or more //group//, //dataset// or //attribute//
+objects. An //attribute// in HDF5 is represented by a name and one ore
+more values of the same datatype. The probably most important
+structuring element in HDF5 is the //dataset//: it can contain
+arbitrary data in a multidimensional array and stores information
+about its dimensionality, data type and a name. A //dataset// may
+further contain zero or more //attributes//.  Since all elements
+defined in HDF5 have a name, they can be referenced by a
+[[path|http://www.hdfgroup.org/HDF5/Tutor/fileorg.html]].
 
 == Notation
 
-To visualize the hierarchical structure of the HDF5 tree, the HDF elements are shown as a nested list with multiple indention levels. Each element is represented with its element type followed by ':' and the element name. Attributes can have a value assigned. Literals with enclosed by '<>' are place holders for the actual values:
+To visualize the hierarchical structure of the HDF5 tree, the HDF
+elements are shown as a nested list with multiple indention
+levels. Each element is represented with its element type followed by
+':' and the element name. Attributes can have a value
+assigned. Literals with enclosed by '<>' are place holders for the
+actual values:
 
 {{{
   <type>:<name> = [<type>|<value>]
@@ -52,7 +68,10 @@ For datasets the following annotations are used:
 
 == File Structure
 
-The root of a HDF5 file implementing this standard contains a set of //attributes// describing the version, format as well as time stamps with the creation date an the last update. Further the root contains two //groups// named metadata and data. 
+The root of a HDF5 file implementing this standard contains a set of
+//attributes// describing the version, format as well as time stamps
+with the creation date an the last update. Further the root contains
+two //groups// named metadata and data.
 
 {{{
   root:
@@ -73,7 +92,10 @@ All entities of the data model are stored under the path '/data' in the HDF5 fil
 
 === Block
 
-Entities of the type //Block// can only be stored at the first hierarchy level at the '/data' path. Blocks always have the following structure.
+Entities of the type //Block// can only be stored at the first
+hierarchy level at the '/data' path. Blocks always have the following
+structure.
+
 {{{
   group:<block_name>
     attribute:type = string
@@ -91,7 +113,9 @@ Entities of the type //Block// can only be stored at the first hierarchy level a
 
 === DataArray
 
-Entities of the type //DataArray// can only be defined in the group called 'data_arrays' of its respective //Block//. The path to a //DataArray// can therefore always be defined like this:
+Entities of the type //DataArray// can only be defined in the group
+called 'data_arrays' of its respective //Block//. The path to a
+//DataArray// can therefore always be defined like this:
 
 {{{
   /data/<block_name>/data_arrays/<data_array_name>
@@ -117,7 +141,10 @@ In HDF5 //DataArray// objects always have the following structure:
     [dataset:sources] = Source[]
 }}}
 
-The field 'data_type' that is defined in the model becomes part of the dataspace definition of the hdf5 'data' dataset and thus is not represented in a distinct field. Native data type names will be mapped to the data types of HDF5 as defined in the following table:
+The field 'data_type' that is defined in the model becomes part of the
+dataspace definition of the hdf5 'data' dataset and thus is not
+represented in a distinct field. Native data type names will be mapped
+to the data types of HDF5 as defined in the following table:
 
 |=Type name           |=HDF5 data type        |
 |byte                 |H5T_STD_I8LE           |
@@ -132,7 +159,12 @@ The field 'data_type' that is defined in the model becomes part of the dataspace
 
 === Dimensions
 
-Dimensions //Set//, //Range//, and //Sample// can only be defined inside the group called 'dimensions' of their parent //DataArray//. The 'order' attribute of each dimension type defines the sequential arrangement of the dimension. The dimension with the lowest order value applies to the first dimension etc. The structure of all dimension entities is defined as described below:
+Dimensions //Set//, //Range//, and //Sample// can only be defined
+inside the group called 'dimensions' of their parent
+//DataArray//. The 'order' attribute of each dimension type defines
+the sequential arrangement of the dimension. The dimension with the
+lowest order value applies to the first dimension etc. The structure
+of all dimension entities is defined as described below:
 
 {{{
   // Set
@@ -158,13 +190,17 @@ Dimensions //Set//, //Range//, and //Sample// can only be defined inside the gro
 }}}
 
 
-=== Tags
-We define two types of tags which can be used to tag data in two different forms, //Tag// and //Multi Tag//.
+=== Tags 
+
+We define two types of tags which can be used to tag data in two
+different forms, //Tag// and //Multi Tag//.
 
 ==== Tag
-Entities of the type //Tag// can only be defined inside first hierarchy level of the group 'tags' of the parent block. 
-\\TODO the purpose of this entity
-The structure of a //Tag// in a HDF5 file is defined as depicted below:
+
+Entities of the type //Tag// can only be defined inside first
+hierarchy level of the group 'tags' of the parent block.  \\TODO the
+purpose of this entity The structure of a //Tag// in a HDF5 file is
+defined as depicted below:
 
 {{{
   group:<tag_name>
@@ -183,10 +219,15 @@ The structure of a //Tag// in a HDF5 file is defined as depicted below:
     [dataset:units] = string[]
 }}}
 
-==== Multi-Tag
-Entities of the type //Multi-Tag// can only be defined inside first hierarchy level of the group 'multi_tags' of the parent block. 
-\\TODO the purpose of this entity
-The structure of a //Multi-Tag// in a HDF5 file is defined as depicted below:
+==== Multi-Tag 
+
+Entities of the type //Multi-Tag// can only be defined inside first
+hierarchy level of the group 'multi_tags' of the parent block.  \\TODO
+the purpose of this entity 
+
+The structure of a //Multi-Tag// in a HDF5 file is defined as depicted
+below:
+
 {{{
   group:<multi_tag_name>
     attribute:type = string
@@ -205,7 +246,9 @@ The structure of a //Multi-Tag// in a HDF5 file is defined as depicted below:
 
 === Feature
 
-The definition of //Feature// entities is strictly restricted to the group 'features' of parent //Tag// entities. The schema below describes the structure:
+The definition of //Feature// entities is strictly restricted to the
+group 'features' of parent //Tag// entities. The schema below
+describes the structure:
 
 {{{
   group:<feature_name>
@@ -218,7 +261,8 @@ The definition of //Feature// entities is strictly restricted to the group 'feat
 
 === Source
 
-Entities of the type //Source// can only be defined inside the group 'sources' of the parent //Block// entity.
+Entities of the type //Source// can only be defined inside the group
+'sources' of the parent //Block// entity.
 
 {{{
   group:<source_name>
@@ -232,9 +276,35 @@ Entities of the type //Source// can only be defined inside the group 'sources' o
     [group:sources] = Source[]      
 }}}
 
+=== Group
+
+//Group// entities are used for creating subgroups below the //Block//
+level. It can contain //DataArrays//, //Tags//, and //MultiTags//. The
+entities can be member of several groups.
+
+{{{
+  group:<group_name>
+    attribute:type = string
+    attribute:name = string
+    attribute:created_at = date
+    attribute:updated_at = date
+    attribute:entity_id = string
+    [attribute:definition] = string
+    [group:metadata] = Section         // a reference to a metadata Section
+    [group:sources] = Source[]         // all sources in this group
+    [group:data_arrays] = DataArray[]  // all data arrays in this group
+    [group:multi_tags] = DataArray[]   // all multi-tags in this group
+    [group:tags] = DataArray[]         // all tags in this group
+}}}
+
 == Metadata model
 
-Feature of the metadata model (odML) in HDF5. Metadata objects can only be located in the //Metadata// group that is a direct child of the root node. Sections are stored in a flat way, there is no hierarchy in the sections. Properties and Values, on the other hand, are stored as children of their parent sections, respectively their parent Properties.
+Feature of the metadata model (odML) in HDF5. Metadata objects can
+only be located in the //Metadata// group that is a direct child of
+the root node. Sections are stored in a flat way, there is no
+hierarchy in the sections. Properties and Values, on the other hand,
+are stored as children of their parent sections, respectively their
+parent Properties.
 
 
 === Section
