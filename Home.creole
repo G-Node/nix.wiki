@@ -2,7 +2,7 @@
 
 The //NIX// project (previously called //Pandora//) started in the context of the Electrophysiology Task Force which is part of the [[INCF Datasharing Program|http://www.incf.org/core/programs/datasharing]]. As such, the Task Force aims to develop standardized methods and models for storing electrophysiology and other neuroscience data together with their metadata in one common file format based on HDF5. 
 
-//NIX// is one approach to this problem: it uses highly generic models for data as well as for metadata and defines standard schemata for HDF5 files representing these models. Last but not least //Pandora// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
+//NIX// is one approach to this problem: it uses highly generic models for data as well as for metadata and defines standard schemata for HDF5 files representing these models. Last but not least //NIX// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
 
 == The Data Model
 
@@ -16,11 +16,11 @@ Neither the data model nor the model for metadata are domain-specific to electro
 
 As mentioned above, the overall goal of this project is to define a standard file format based on the [[Hierarchical Data Format (HDF5)|http://www.hdfgroup.org/HDF5/]]. Based on the concepts of the data models used by //NIX// we defined a schema for HDF5 files. ([[more|Implementation in HDF5]])
 
-An example file, that shows the basic file stricture can be downloaded [[here|media/example.h5]].
+An example file, that shows the basic file structure can be downloaded [[here|media/example.h5]].
 
 == How to Store Electrophysiology Data
 
-Due to its generic character of the //NIX// data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the //NIX// model. ([[more|Represent Ephys Data]])
+Due to the generic character of the //NIX// data model, there is not one single way of representing certain kinds of electrophysiological data e.g. analog signals, neural events or spike trains. We therefore provide some guidelines that describe how to represent electrophysiological data using the //NIX// model. ([[more|Represent Ephys Data]])
 
 == The NIX C++ Library
 
@@ -30,7 +30,7 @@ The API documentation can be found [[here|http://g-node.github.io/nix]].
 
 == Contribute to the Project
 
-The //NIX// project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. Therefore we encourage everyone to join the project, share ideas or to pass criticism on the project.
+The //NIX// project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. We encourage everyone to join the project, share ideas or to pass criticism on the project.
 
 Contact information:
 * [[A. Stoewer|http://neuro.bio.lmu.de/members/comp_neuro_wachtler/stoewer_a/index.html]]
