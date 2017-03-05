@@ -327,7 +327,7 @@ The //link_type// can assume one of the three values defined in the enumeration:
 This field links to the DataArray which contains
 the feature data.
 
-=== tink_type (obligatory)
+=== link_type (obligatory)
 
 The link type assumes one of the following
 values:
