@@ -3,7 +3,7 @@ for data and metadata can be stored in a
 [[HDF5|http://www.hdfgroup.org/HDF5/]] file. HDF5 provides three
 elements that define the structure of the format. A //group// can
 contain zero or more //group//, //dataset// or //attribute//
-objects. An //attribute// in HDF5 is represented by a name and one ore
+objects. An //attribute// in HDF5 is represented by a name and one or
 more values of the same datatype. The probably most important
 structuring element in HDF5 is the //dataset//: it can contain
 arbitrary data in a multidimensional array and stores information
