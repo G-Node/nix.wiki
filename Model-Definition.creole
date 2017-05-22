@@ -405,6 +405,33 @@ Each Section object contain further Sections. This facilitates the creation of S
 Each Section can contain an Array of Properties.
 
 
+== Property
+
+In the odML model information is stored in the form of extended key-value pairs
+which correspond to pairs of `Property` and `Values`. A Property contains information 
+that is valid for all Values stored in it.
+
+|=Name              |=Type             |=Optional         |
+|id                 |String            |false             |
+|name               |String            |false             |
+|definition         |String            |true              |
+|unit               |String            |true              |
+|values             |Value[]           |false             |
+|mapping            |String            |true              |
+
+=== unit (optional)
+
+This field is the unit of all child Values.
+
+=== mapping (optional)
+
+Mapping defines how this Property should be treated in a mapping procedure. The mapping 
+is provided in form of an url pointing to the definition of a section into which this 
+property should be mapped.
+
+=== values (obligatory)
+
+Array of Values associated with this Property.
 
 
 == Block
