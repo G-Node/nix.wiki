@@ -93,6 +93,14 @@ A String defining the label of the axis that represents the data entries when pl
 Array of Source entities (see below). This provides the opportunity to link the data to
 a certain Source (e.g. a recording channel). One DataArray can be assigned to various sources.
 
+=== polynom_coefficients and expansion_origin (optional)
+
+In some cases it is much more efficient or convenient to store data not as floating point numbers 
+but rather as (16 bit) integer values as, for example read from a data acquisition board.
+In order to convert such data to the correct values, we follow the approach 
+taken by the [[http://www.comedi.org|comedi data-acquisition library]]
+and provide //polynomCoefficients// and an //expansionOrigin//.
+
 === dimensions (optional)
 
 An array of exactly //num_dimensions// entries of the Dimension type. These define how the different dimensions 
