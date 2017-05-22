@@ -34,6 +34,11 @@ is not required to be unique. However, in order to avoid confusion it is strongl
 
 A freely assignable textual definition of the entity.
 
+=== date (obligatory)
+
+Every entity has the date fields createdAt and updatedAt which are 
+handled automatically and cannot be manually set.
+
 
 == DataArray
 
