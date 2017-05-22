@@ -315,38 +315,26 @@ spike characteristics like spike width and height).
 
 == Feature
 
-Feature objects are used to attach further data to Tags than just references into the raw data.
-Such features can be more detailed description of the Tag. The descriptive data is stored
-in DataArray entities. Note: there is no name field in the Feature itself. A name is
-provided by the linked DataArray.
+Feature objects are used to attach further data to Tags or MultiTags than just references 
+into the raw data. Such features can be more detailed descriptions of the Tag/MultiTag. 
+The descriptive data is stored in DataArray entities.
+Note: there is no name field in the Feature itself. A name is provided by the linked DataArray.
 
 |=Name              |=Type                            |=Optional         |
 |id                 |String                           |false             |
 |link_type          |Enum {tagged, untagged, indexed} |false             |
 |data               |DataArray                        |false             |
-|date               |Date                             |false             |
-
-The //link_type// can assume one of the three values defined in the enumeration:
-
-**tagged** indicates that position and extend of the Tag entity are also applied to the data used as a feature.
-
-**untagged** indicates that the complete data references in this Feature has to be taken into account.
-
-**indexed** indicates that the feature has to be accessed according to the index of the respective position entry.
-
 
 === data (obligatory)
 
-This field links to the DataArray which contains
-the feature data.
+This field links to the DataArray containing the feature data.
 
 === link_type (obligatory)
 
-The link type assumes one of the following
-values:
-  - tagged indicates that position and extend of the Tag entity are also applied to the data used as a feature.
-  - untagged indicates that the complete data references in this Feature is to taken into account.
-  - indexed indicates that the feature has to be accessed according to the index of the respective position entry.
+The link type assumes one of the following values:
+  * **tagged** indicates that position and extent of the Tag entity are also applied to the data used as a feature.
+  * **untagged** indicates that the complete data referenced by Feature is to be taken into account.
+  * **indexed** indicates that the feature has to be accessed according to the index of the respective position entry.
 
 
 == Source
