@@ -8,7 +8,7 @@ data. Further it assumes a central role in the linking between data
 and metadata (see below).
 
 
-{{media/Nix_DataModel_v1.3.2a.png}}
+{{media/Nix_DataModel_v1.3.2a.png|Data Model NIX v1.3.2}}
 
 === id (obligatory)
 
