@@ -437,14 +437,13 @@ Array of Values associated with this Property.
 == Block
 
 A Block is the top level grouping element for data objects that somehow are related to each
-other. It is a requirement, that every data object has to be associated with one Block object. This
-way a block can be seen as something that represents a dataset or the combined results of an
-experiment.
+other. It is a requirement that every data object has to be associated with one Block object. 
+This way a block can be seen as something that represents a dataset or the combined results 
+of an experiment.
 
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
 |type               |String            |false             |
-|date               |Date              |false             |
 |name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
@@ -452,6 +451,7 @@ experiment.
 |data_arrays        |DataArray[]       |true              |
 |tags               |Tag[]             |true              |
 |multi_tags         |MultiTag[]        |true              |
+|groups             |Groups[]          |true              |
 
 
 == Group
@@ -465,7 +465,6 @@ metadata.
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
 |type               |String            |false             |
-|date               |Date              |false             |
 |name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
