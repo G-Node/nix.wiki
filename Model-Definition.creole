@@ -195,15 +195,14 @@ The offset is given in terms of the specified unit.
 
 == Tag
 
-Tag entities are used to annotate the data. A Tag can be
-a variety of things from events one wants to mark or the
-presentation of a certain stimulus etc. Thus, they have a
+Tag entities are used to annotate the data stored in one or more DataArrays.
+A Tag can be a variety of things from events one wants to mark or the
+presentation of a certain stimulus, etc. Thus, they have a
 starting position and an extent.
 
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
 |type               |String            |false             |
-|date               |Date              |false             |
 |name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
@@ -212,34 +211,36 @@ starting position and an extent.
 |units              |String[]          |true              |
 |sources            |Source[]          |true              |
 |references         |DataArray[]       |true              |
-|features    |Feature  []|true              |
+|features           |Feature[]         |true              |
 
 
 === metadata (optional) 
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
+This field allows linking the dataArray to arbitrary metadata.
 
 === position (obligatory)
 
-An array of double values pointing to a position in all associated
-DataArray objects defined by the field //references//. In
-order to define a specific coordinate in the referenced
-DataArray objects the length of the position array must correspond to the number of
-dimensions in the referenced DataArrays.
+An array of double values pointing to a position in all associated DataArray objects 
+defined by the field //references//. In order to define a specific coordinate in the 
+referenced DataArray objects the length of the position array must correspond to the 
+number of dimensions in the referenced DataArrays.
 
 === extents (optional)
 
-If the Tag defines not only a position but an interval, this  array of double
-values defines the length of this interval. The number of entries along the second dimension must match the number of dimensions in the referenced DataArrays.
+If the Tag defines not only a position but an interval, this array of double values 
+defines the length of this interval. The number of entries along the second dimension 
+must match the number of dimensions in the referenced DataArrays.
 
 === references (optional)
 
-Tag objects can reference one or many DataArray entities for each position entry. As said before, positions and extents are considered to mark a points or segments in all referenced DataArrays, respectively.
+Tag objects can reference one or many DataArray entities for each position entry. 
+As described above, positions and extents are considered to mark one or more points 
+or segments in all referenced DataArrays, respectively.
 
 === units (optional)
 
-Array of SI units that specifies the units in which //position// and
-//extent// are given. In combination with the dimensions definition of
+Array of SI units specifying the units of //position// and //extent//. 
+In combination with the dimensions definition of
 each referenced DataArray and the values defined in position and
 extent this set of units can be used to calculate the array indices
 for the position and extent inside referenced data. In order to
@@ -252,12 +253,13 @@ position or extent are interpreted directly as array indices.
 === features (optional)
 
 Array of Feature entities. Each Tag itself may contain some data. For
-example: A detected spike in a referenced signal, may not only have a
-defined position, but also a waveform. This kind of data that is
-associated with a Tag can be defined by another DataArray referenced
+example: A detected spike in a referenced signal may not only have a
+defined position, but also a waveform. This kind of data associated with a Tag 
+can be defined by another DataArray referenced
 in the field features. Each position can have a set of representations
 (e.g. the waveform of a detected spike and further spike
 characteristics like spike width and height).
+
 
 == MultiTag
 
