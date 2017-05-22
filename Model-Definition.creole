@@ -8,7 +8,7 @@ data. Further it assumes a central role in the linking between data
 and metadata (see below).
 
 
-{{media/pandora_schema.png}}
+{{media/Nix_DataModel_v1.3.2a.png}}
 
 === id (obligatory)
 
