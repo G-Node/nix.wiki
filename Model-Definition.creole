@@ -22,14 +22,13 @@ constraint.
 
 === type (obligatory)
 
-The type of a data object defines the its actual nature. This allows us to
-introduce domain specificity into a general model. We will discuss this below 
-[[see Examples|Model-Definition#examples]].
+The type of a data object defines its actual nature. This allows us to
+introduce domain specificity into a general model.
 
 === name (obligatory)
 
-A user provided human-readable specifier for the entity. The name, if
-present, is not obliged to be unique. However, in order to avoid confusion it is strongly recommended.
+A user provided human-readable specifier for the entity. The name, if present, 
+is not required to be unique. However, in order to avoid confusion it is strongly recommended.
 
 === definition (optional)
 
@@ -44,14 +43,14 @@ to describe the physical nature of the stored data.
 
 |=Name                |=Type            |=Optional         |
 |id                   |String           |false             |
-|type                 |String           |false             |
 |name                 |String           |false             |
 |definition           |String           |true              |
+|type                 |String           |false             |
 |metadata             |Section          |true              |
-|data                 |DataType[]       |true              |
+|data                 |NDArray          |true              |
+|data_type            |DataType         |false             |
 |unit                 |String           |true              |
 |label                |String           |true              |
-|data_type            |String           |false             |
 |sources              |Source[]         |true              |
 |dimensions           |Dimension[]      |true              |
 |polynom_coefficients |double[]         |true              |
@@ -67,26 +66,23 @@ a 1-dimensional array containing the raw data of a file.
 
 === metadata (optional)
 
-This field allows linking the dataArray to arbitrary metadata described in a Section [[see metadata model|Model-Definition#metadata_model]]
+This field allows linking the dataArray to arbitrary metadata described in a Section.
 
 === data (optional)
 
-This field stores the data as an n-
-dimensional array. Thus, it can be a simple vector or
-an image stack represented as a 3-dimensional matrix.
-The type of the array is specified in the data type field
-described below.
+This field stores the data as an n-dimensional array. Thus, it can be a simple vector or
+an image stack represented as a 3-dimensional matrix. The type of the array is specified 
+in the data type field described below.
 
 === data_type (obligatory)
 
-A String value providing the
-data type of the n-dimensional data array stored in the data field. The following identifiers 
-for data types are specified: byte, uint16, uint32 (uint), int16, int32 (int), int64 (long), float, 
-double and string.
+A String value providing the data type of the n-dimensional data array stored 
+in the data field. The following identifiers for data types are specified: 
+byte, uint16, uint32 (uint), int16, int32 (int), int64 (long), float, double and string.
 
 === unit (optional)
 
-A String providing the unit of the stored data. Only SI units are allowed.
+A String providing the unit of the stored data. Please note that only SI units are supported.
 
 === label (optional)
 
@@ -99,9 +95,8 @@ a certain Source (e.g. a recording channel). One DataArray can be assigned to va
 
 === dimensions (optional)
 
-An array of exact //num_dimensions// entries of the Dimension type. These define
-how the different dimensions of the data are to be understood. Generally, there is always one entry per
-dimension.
+An array of exactly //num_dimensions// entries of the Dimension type. These define how the different dimensions 
+of the data within the DataArray have to be interpreted. Generally, there is always one entry per dimension.
 
 == Dimension
 
