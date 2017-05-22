@@ -367,25 +367,45 @@ multiple electrodes as its child sources.
 == Section
 
 A Section entity allows linking an Entity to arbitrary metadata described in a Section.
+Sections are the main containers within the metadata tree structure.
 
 
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
 |type               |String            |false             |
-|date               |Date              |false             |
 |name               |String            |false             |
 |definition         |String            |true              |
-|mapping            |String            |true              |
 |repository         |String            |true              |
 |link               |Section           |true              |
-|parent_section     |Section           |true              |
+|mapping            |String            |true              |
 |properties         |Property[]        |true              |
 |sections           |Section[]         |true              |
 
 
-=== parent_section (optional)
+=== repository (optional)
 
-Each Section object may be nested into another Section by referencing it in its parent section field. This provides the possibility to define a hierarchy of sections. 
+This field describes the repository in which a section of this type is defined.
+Usually this information is provided in the form of a URL.
+
+=== link (optional)
+
+Establish a link to another Section. The linking section inherits the properties 
+defined in the linked section. Properties of the same name are overridden.
+
+=== mapping (optional)
+
+The mapping is provided as a path or URL to another section.
+
+=== sections (optional)
+
+Each Section object contain further Sections. This facilitates the creation of Section tree. 
+
+=== properties (optional)
+
+Each Section can contain an Array of Properties.
+
+
+
 
 == Block
 
