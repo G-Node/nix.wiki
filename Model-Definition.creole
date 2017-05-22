@@ -344,23 +344,29 @@ may consider such an information as metadata, we decided to include this into th
 in order to provide compatibility with other formats like NEO or Neuroshare without forcing
 people to use odML.
 
-
 |=Name              |=Type             |=Optional         |
 |id                 |String            |false             |
 |type               |String            |false             |
-|date               |Date              |false             |
 |name               |String            |false             |
 |definition         |String            |true              |
 |metadata           |Section           |true              |
+|sources            |Source[]          |true              |
 
 
 === metadata (optional)
 
-This field allows linking the Source to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]].
+This field allows linking the Source to arbitrary metadata described in a Section.
+
+=== sources (optional)
+
+This field allows linking to further Source entities thus building up a tree of sources.
+This can, for example, be used to specify that a source electrode array contains 
+multiple electrodes as its child sources.
+
 
 == Section
 
-A Section entity allows linking an Entity to arbitrary metadata described in a Section [[see metadata model|The Model#Metadata Model]]
+A Section entity allows linking an Entity to arbitrary metadata described in a Section.
 
 
 |=Name              |=Type             |=Optional         |
