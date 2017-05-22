@@ -106,16 +106,23 @@ and provide //polynomCoefficients// and an //expansionOrigin//.
 An array of exactly //num_dimensions// entries of the Dimension type. These define how the different dimensions 
 of the data within the DataArray have to be interpreted. Generally, there is always one entry per dimension.
 
+
 == Dimension
 
-The Dimension entities are used to define what the dimensions of the data represent. There are
-four different Dimension subtypes which will be described in the following paragraphs. All
-realizations of Dimension have a label field providing a textual feature for the axis (e.g.
-’time relative to stimulus onset’ for the dimension representing time in the data).
+The Dimension entities are used to define what the dimensions of the data represent. 
+There are four different Dimension subtypes which will be described in the following 
+paragraphs. All realizations of Dimension have a label field providing a textual feature 
+for the axis (e.g. ’time relative to stimulus onset’ for the dimension representing 
+time in the data).
 
-
-== Set
-The //Set// entity describes a list of values or datasets, where the index of the values in the array doesn't represent a (real) dimension. This can be, for example, a histogram of categorial data, a set of signals, or a list of spike-times. A //Set// can have a label for each data index it defines, e.g. the categories of a histogram. A list of spike times would not define any labels (unless you want to give each individual spike a name). Remember that all entries in the data must be of the same type, i.e. the same data_type and unit!
+== Set Dimension
+The //Set// entity describes a list of values or datasets, where the index of the values 
+in the array doesn't represent a (real) dimension. This can be, for example, a histogram 
+of categorial data, a set of signals, or a list of spike-times. A //Set// can have a label 
+for each data index it defines, e.g. the categories of a histogram. 
+A list of spike times would not define any labels (unless you want to give each individual 
+spike a name). Remember that all entries in the data must be of the same type, i.e. 
+the same data_type and unit!
 
 |=Name              |=Type                     |=Optional         |
 |index              |size_t                    |false             |
@@ -126,9 +133,9 @@ The //Set// entity describes a list of values or datasets, where the index of th
 
 An array of Strings that name the category.
 
-== Range
+== Range Dimension
 
-Range entity is used to specify an axis that has been sampled at irregular intervals.
+The //Range// entity is used to specify an axis that has been sampled at irregular intervals.
 
 
 |=Name              |=Type                     |=Optional         |
@@ -136,7 +143,7 @@ Range entity is used to specify an axis that has been sampled at irregular inter
 |type               |Enum {Sample, Set, Range} |false             |
 |label              |String                    |true              |
 |unit               |String                    |true              |
-|tics               |Double[]                  |false             |
+|ticks              |Double[]                  |false             |
 
 
 === label (optional)
@@ -145,21 +152,18 @@ A String representing the axis label.
 
 === unit (optional)
 
-A String representing the unit of the data. Only
-SI units should be used.
+A String representing the unit of the data. Only SI units should be used.
 
-=== tics (obligatory)
+=== ticks (obligatory)
 
-An array of doubles specifying the sampling
-points.
+An array of doubles specifying the sampling points.
 
 
-== Sample
+== Sample Dimension
 
-The Sample entity is used to define a dimension which
-contains regularly sampled data. For example the time
-axis of membrane potential recording that is sampled
-with a certain rate.
+The //Sample// entity is used to define a dimension which contains regularly 
+sampled data. For example the time axis of a membrane potential recording that 
+is sampled at a certain rate.
 
 |=Name              |=Type                     |=Optional         |
 |index              |size_t                    |false             |
@@ -176,18 +180,17 @@ A String representing the axis label.
 
 === unit (optional)
 
-A String representing the unit of the data. Only
-SI units should be used.
+A String representing the unit of the data. Only SI units should be used.
 
 === sampling_interval (obligatory)
 
-A double entry specifying the sampling interval in terms of the associated unit. If omitted
-a sampling interval of 1 is assumed.
+A double entry specifying the sampling interval in terms of the associated unit. 
+If omitted a sampling interval of 1 is assumed.
 
 === offset (optional)
 
-This entry may be used to define a starting point
-different from 0. The offset is given in terms of the specified unit.
+This entry may be used to define a starting point different from 0. 
+The offset is given in terms of the specified unit.
 
 
 == Tag
