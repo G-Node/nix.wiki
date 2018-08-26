@@ -33,10 +33,7 @@ As a reference implementation for the data model we developed a [[C++ library|ht
 
 The //NIX// project was started with the intention to improve data sharing within the neuroscience community and to make data management easier for the scientists. We encourage everyone to join the project, share ideas or to pass criticism on the project.
 
-Contact information:
-* [[A. Stoewer|https://github.com/stoewer]]
-* [[J. Grewe|https://github.com/jgrewe]]
-* [[C. Kellner|https://github.com/gicmo]]
+== Contact:
 
-The project is maintained by the [[German Neuroinformatics Node (G-Node)|http://www.g-node.org]].
+The project is maintained by the [[German Neuroinformatics Node (G-Node)|http://www.g-node.org]][[email|mailto:dev@g-node.org]].
 
