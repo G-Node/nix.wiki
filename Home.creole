@@ -4,6 +4,18 @@ The //NIX// project (previously called //Pandora//) started in the context of th
 
 //NIX// is one approach to this problem: it uses highly generic models for data as well as for metadata and defines standard schemata for HDF5 files representing these models. Last but not least //NIX// aims to provide a convenient C++ library to simplify the access to the defined format. ([[more|About]])
 
+
+== Where to find which kind of information?
+
+=== Technical details
+This Wiki stores technical information about the data model, or the implementation details of the storage backend(s). 
+
+=== Introduction and tutorials
+Background information and tutorials are on [[read the docs|https://nixio.readthedocs.io/en/latest/]]
+
+=== API documentation
+Can be built from source and will be soon part of the read the docs pages
+
 == The Data Model
 
 The design principle of the [[data model|The Model]] used by //NIX//, was to create a rather minimalistic, generic, yet expressive model, that is able to represent data stored in other widely used formats or models like Neuroshare or NEO without any loss of information. Due to its generic approach, the data model is also able to represent other kinds of data used in the field e.g. image data or image stacks.
