@@ -11,10 +11,10 @@ The //NIX// project (previously called //Pandora//) started in the context of th
 This Wiki stores technical information about the data model, or the implementation details of the storage backend(s). 
 
 === Introduction and tutorials
-Background information and tutorials are on [[read the docs|https://nixio.readthedocs.io/en/latest/]]
+Visit the project pages on [[read the docs|https://nixio.readthedocs.io/en/latest/]]
 
 === API documentation
-Can be built from source and will be soon part of the read the docs pages
+Can be built from source or is part of the project pages on [[read the docs|https://nixio.readthedocs.io/en/latest/api/library_root.html]]
 
 == The Data Model
 
